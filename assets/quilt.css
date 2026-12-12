@@ -1,0 +1,69 @@
+.quilt{--pine:#1d514c;--clay:#98412f;--paper:#fcf8ef;--rule:#dfd8c9;--shade:#5d675f;color:#233b37;padding:40px 0 68px;font-variant-numeric:tabular-nums}
+.quilt [hidden]{display:none!important}
+.qt-head,.qt-bar,.qt-actions,.qt-switch,.qt-presets,.qt-lock{display:flex;align-items:center}
+.qt-head{gap:18px;margin:0 0 26px}
+.qt-head svg{flex:none;transform:rotate(-5deg)}
+.qt-head h1{font:600 clamp(30px,4vw,49px)/1.12 Georgia,"Songti SC",serif;letter-spacing:-.035em;margin:0 0 8px}
+.qt-head p,.qt-hint,.qt-total p,#qt-instructions,#qt-delta,#qt-error{margin:0}
+.qt-head p{color:var(--shade);line-height:1.5}
+.qt-tool{display:grid;grid-template-columns:minmax(342px,38%) minmax(0,1fr);border:1px solid var(--rule);border-radius:16px;overflow:hidden;background:var(--paper);line-height:1.4}
+.qt-bar{justify-content:space-between;gap:12px}
+.qt-tool button,.qt-tool a,.qt-tool input,.qt-tool select{font-family:inherit;font-size:14px;border-radius:6px;color:inherit}
+.qt-tool button,.qt-tool select{cursor:pointer}
+.qt-tool button{font-weight:600;border:1px solid #c3c7bd;padding:8px 13px;background:transparent}
+.qt-tool button:hover{background:#f5eee0}
+.qt-tool button:disabled{opacity:.6;cursor:default}
+.qt-form{padding:26px clamp(22px,2.2vw,32px);background:white;border-right:1px solid var(--rule);min-width:0}
+.qt-tool h2{font:600 22px/1.3 Georgia,"Songti SC",serif;margin:0}
+.qt-switch{background:#f1eee6;border-radius:8px;padding:3px}
+.qt-switch button,.qt-presets button{padding:6px 10px;font-size:13px}
+.qt-switch button{border:0}
+.qt-switch [aria-pressed=true],.qt-actions button:first-child{color:white;background:var(--pine)}
+.qt-pair,.qt-compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.qt-pair{margin-top:15px}
+.qt-form label{font-size:13px;font-weight:600;color:#424f49;min-width:0}
+.qt-form input[type=text],.qt-form select{display:block;margin-top:6px;padding:9px 12px;border:1px solid #bbc2bb;background:white;width:100%;font-weight:500;color:#173531;min-width:0;min-height:44px;font-size:16px}
+.qt-form input[aria-invalid=true]{border-color:var(--clay);box-shadow:0 0 0 1px var(--clay)}
+.qt-presets{gap:6px;flex-wrap:wrap;margin:12px 0 20px;padding-bottom:20px;border-bottom:1px dashed #c9c5b9}
+.qt-presets button{color:var(--pine);font-weight:550}
+.qt-hint{font-size:13px;line-height:1.5;color:var(--shade);margin-top:8px}
+.qt-lock,.qt-joint{margin-top:17px}
+.qt-joint{display:block}
+.qt-lock{gap:9px;cursor:pointer}
+.qt-lock input{width:18px;height:18px;accent-color:var(--pine);flex:none;margin:0}
+.qt-edits{margin-top:22px;flex-wrap:wrap}
+.qt-edits button{font-size:13px;padding:0;border:0;color:var(--shade);font-weight:500}
+.qt-edits a,.qt-article a{color:var(--clay);text-decoration:underline;text-underline-offset:3px}
+#qt-error:not(:empty){font-weight:600;color:var(--clay);margin-top:14px}
+.qt-output{min-width:0;display:flex;flex-direction:column}
+.qt-total{background:var(--pine);color:#fffdf5;padding:18px clamp(18px,2.5vw,34px);flex-wrap:wrap}
+.qt-total strong{font:600 38px/1.12 Georgia,serif;color:#ffdb93}
+.qt-total b{font-size:18px;display:block}
+.qt-total p{font-size:14px;line-height:1.6;color:#f5f3de}
+#qt-drawing{display:grid;place-items:center;flex:auto;background-image:radial-gradient(#d9cdb7 .8px,transparent 1px);background-size:15px 15px;padding:10px;border-bottom:1px dashed #d9cdb7}
+#qt-drawing svg{display:block;width:100%;max-width:484px;height:auto;overflow:visible}
+.qt-readout{padding:18px clamp(15px,2.2vw,30px) 0}
+#qt-instructions{font-size:15px;font-weight:600}
+.qt-compare{margin:14px 0 8px}
+.qt-compare>div{display:flex;flex-direction:column;padding-left:12px;border-left:3px solid #b8b3a5;font-size:13px}
+.qt-compare strong{font-size:17px;font-weight:650}
+.qt-compare>div:first-child{border-color:var(--clay)}
+#qt-delta{color:var(--shade);font-size:13px}
+.qt-actions{gap:10px;flex-wrap:wrap;padding:17px clamp(15px,2.2vw,30px) 22px}
+.qt-actions button{color:var(--pine);border-color:var(--pine)}
+.qt-actions button:first-child:hover{background:#163f3a}
+#qt-status{font-size:13px;color:var(--pine)}
+.qt-article{max-width:760px;margin:48px auto 0}
+.qt-article h2{font-family:Georgia,"Songti SC",serif;color:#213f39}
+@media(max-width:860px){.qt-tool{grid-template-columns:1fr}.qt-form{border-right:0;border-bottom:1px solid var(--rule)}.qt-head svg{width:52px;height:52px}.qt-head{align-items:flex-start}.quilt{max-width:640px;padding-top:24px}.qt-form{padding:20px}.qt-total strong{font-size:31px}.qt-total b{font-size:16px}}
+@media(max-width:520px){.qt-head{display:block;margin-bottom:18px}.qt-head svg{float:left;width:39px;height:39px;margin:4px 13px 5px 0}.qt-head h1{font-size:28px}.qt-head p{font-size:14px;clear:both}.qt-tool h2{font-size:19px}.qt-form{padding:16px}.qt-pair{gap:10px}.qt-pair label{display:flex;flex-direction:column;justify-content:space-between}.qt-presets button{padding:6px 8px}.qt-switch button{padding:6px 8px}.qt-switch,.qt-edits button{flex:none}.qt-presets{margin-bottom:14px;padding-bottom:14px}.qt-form input[type=text],.qt-form select{padding:8px 7px}.qt-compare{gap:8px}.qt-compare>div{padding-left:8px}.qt-total{padding:14px}.qt-article{margin-top:30px}#qt-drawing{padding:8px 2px}.qt-actions{gap:8px}}
+@media print{
+  body:has(.quilt) :is(.site-header,.site-footer,.skip),.quilt :is(.qt-actions,.qt-edits,.qt-presets,.qt-article,.qt-switch button[aria-pressed=false]){display:none!important}
+  .quilt{width:100%;max-width:none;padding:0;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  .qt-head h1{font-size:26px}.qt-head{margin-bottom:12px}
+  .qt-tool{display:block;break-inside:avoid}.qt-form{display:grid;grid-template-columns:1fr 1fr;gap:8px 16px;padding:12px 18px}
+  .qt-form>.qt-bar:first-child{grid-column:1/-1}.qt-form>.qt-hint,.qt-form>h2,#qt-error:empty{display:none}
+  .qt-pair,.qt-lock,.qt-joint{margin:0}.qt-form input[type=text],.qt-form select{font-size:13px;padding:4px;min-height:0}
+  .qt-total{padding:8px 18px;background:white;color:#1d514c}.qt-total strong,.qt-total p{color:#1d514c}
+  #qt-drawing svg{max-width:370px}.qt-readout{padding:12px 18px 16px}
+}

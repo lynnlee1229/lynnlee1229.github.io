@@ -24,3 +24,15 @@
 
 .resource-links{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:18px;font-size:12px;color:var(--green)}
 .home-projects li span{font:11px var(--mono);color:#888;margin:0 5px}.home-projects>.text-link{display:inline-block;margin-top:12px}.project-categories{display:flex;flex-wrap:wrap;gap:12px;font-size:13px;font-weight:600;letter-spacing:0}.project-categories a{border:1px solid var(--line);padding:7px 14px;border-radius:4px;text-transform:none}.project-categories span{margin-left:8px;color:var(--muted);font:11px var(--mono)}.project-tools{margin-bottom:38px;padding-bottom:34px;border-bottom:1px solid var(--line);scroll-margin-top:24px}.project-tools>h2{font-size:25px;margin:8px 0 12px;letter-spacing:-.02em}.tool-grid{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.tool-card{display:flex;flex-direction:column;height:100%;padding:22px;border:1px solid var(--line);background:var(--soft)}.tool-card:hover{border-color:var(--green)}.tool-card h3{font-size:20px;margin:0 0 10px}.tool-card p{font-size:14px;color:#666;margin:0 0 20px;line-height:1.8}.tool-card>span{font-size:12px;font-weight:650;color:var(--green);margin-top:auto}.projects-page .learning-labs{border:0;margin-bottom:0;padding-bottom:0}.projects-page .lab-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.projects-page .lab-card{display:flex;flex-direction:column}.projects-page .lab-links{margin-top:auto}.inner-page nav>a[aria-current=page]{color:var(--green)}@media(max-width:780px){.tool-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.projects-page .lab-cards{grid-template-columns:1fr}}@media(max-width:520px){.tool-grid{grid-template-columns:1fr}.tool-card{padding:18px}.project-tools>h2{font-size:23px}}
+
+.calc-links{padding:22px 0 12px;border-top:1px solid var(--line);margin-top:24px}
+.calc-links.wrap{margin-bottom:44px}
+.calc-links h2{font-size:18px;letter-spacing:-.015em;margin:0 0 10px}
+.calc-links ul{display:flex;flex-wrap:wrap;column-gap:22px;row-gap:7px;list-style:none;padding:0;margin:0}
+.calc-links a{display:inline-block;font-weight:600;font-size:14px;color:#006b80;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#b0cfd4}
+.calc-links a:hover{text-decoration-color:currentColor}
+.calc-links details{color:#52565b;margin-top:21px;font-size:14px;max-width:74ch}
+.calc-links summary{cursor:pointer;width:fit-content}
+.calc-links details p{margin:8px 0}
+.calc-links label{cursor:pointer}
+@media print{.calc-links{display:none}}

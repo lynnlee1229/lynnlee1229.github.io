@@ -1,0 +1,97 @@
+.pc{--navy:#112f42;--teal:#007668;--line:#d8e3e6;--muted:#486271;color:var(--navy);padding:42px 0 64px}
+.pc [hidden],.pc #pc-sheet{display:none!important}
+.pc header{margin-bottom:25px}
+.pc .pc-kicker{display:flex;gap:9px;align-items:center;color:var(--teal);font-size:12px;font-weight:750;letter-spacing:.105em;text-transform:uppercase}
+.pc .pc-kicker b{display:inline-block;width:17px;height:11px;background:repeating-linear-gradient(to top,#df7635 0 2px,transparent 2px 4px);transform:skewX(-22deg)}
+.pc h1{font-size:clamp(1.95rem,4.2vw,3.04rem);letter-spacing:-.04em;line-height:1.16;margin:10px 0}
+.pc header p{line-height:1.6;color:var(--muted)}
+.pc-work{display:grid;grid-template-columns:1.06fr 1fr;align-items:start;gap:24px;line-height:1.45;font-variant-numeric:tabular-nums}
+.pc-work>*{min-width:0}
+.pc-work h2{font-size:1.19rem;font-weight:690;letter-spacing:-.02em;margin:0}
+.pc-work p{font-size:13px;color:var(--muted);margin:10px 0 0;line-height:1.5}
+.pc-work button{font:inherit;font-weight:650;font-size:.88rem;cursor:pointer;color:var(--teal);background:none;border:0;padding:0}
+.pc-work button:hover{text-decoration:underline;text-underline-offset:4px}
+.pc-work button:disabled{opacity:.5;cursor:default}
+.pc-work :is(button,input,select,textarea):focus-visible{outline:3px solid #e28c4d;outline-offset:2px}
+.pc-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.pc #pc-form{margin:0;padding:27px 28px 24px;border:1px solid var(--line);border-radius:16px;background:#f8fbfb}
+.pc-row{display:grid;gap:14px 13px;grid-template-columns:repeat(3,minmax(0,1fr));border:0;padding:0;margin:16px 0 0;min-width:0}
+.pc-duo{grid-template-columns:repeat(2,minmax(0,1fr))}
+.pc-row label{font-size:13px;font-weight:600;color:#2d4b58;display:flex;flex-direction:column;justify-content:end;gap:6px;min-width:0}
+.pc-row input,.pc-row select,.pc-work textarea{font:inherit;font-size:16px;color:var(--navy);font-weight:560;display:block;min-width:0;width:100%;min-height:43px;border:1px solid #b9cdd2;background:white;padding:8px 10px;border-radius:7px}
+.pc-row input[aria-invalid=true]{border-color:#b23610;box-shadow:0 0 0 1px #b23610}
+.pc #pc-tail{margin:16px 0 0;border:1px solid #d7e9e6;border-radius:9px;background:#ecf5f4;padding:12px 14px}
+.pc-toggle{display:flex;align-items:center;gap:9px;font-size:14px;font-weight:600;cursor:pointer}
+.pc-toggle input{appearance:auto;accent-color:var(--teal);width:17px;height:17px;margin:0}
+.pc #pc-tail-tip{margin:4px 0 0 26px;font-size:13px}
+.pc .pc-cost-title{margin-top:22px;padding-top:21px;border-top:1px solid var(--line)}
+.pc-summary{color:#eefaff;background:var(--navy);padding:22px 28px;border-radius:16px;overflow-wrap:anywhere}
+.pc-summary-top{display:grid;align-items:center;grid-template-columns:minmax(0,1fr) 36%;gap:6px}
+.pc #pc-plate{width:100%;display:block}
+.pc-small{display:block;font-size:12px;color:#bddde3;text-transform:uppercase;letter-spacing:.06em;font-weight:650}
+.pc #pc-total{display:block;font-size:clamp(2.8rem,5.5vw,4.2rem);font-weight:680;letter-spacing:-.055em;line-height:1.08;margin:8px 0}
+.pc #pc-part{font-size:17px;font-weight:650;color:#7ae5ce}
+.pc #pc-runs{color:#e1f0f5;line-height:1.4;font-size:.91rem;margin-top:15px}
+.pc-usage{display:grid;grid-template-columns:1fr 1fr 1fr;border-block:1px solid #3d5f70;margin:17px 0 20px;padding:13px 0;gap:8px}
+.pc-usage small{display:block;color:#b5d0db;font-size:12px}
+.pc-usage strong{display:block;font-size:16px;margin-top:4px}
+.pc #pc-band{display:flex;overflow:hidden;border-radius:4px;height:10px;background:#244b5e}
+.pc #pc-breakdown{display:grid;margin:13px 0 0;gap:6px;font-size:14px}
+.pc #pc-breakdown>div{display:flex;justify-content:space-between;gap:12px}
+.pc #pc-breakdown dt{display:flex;align-items:center;gap:9px}
+.pc #pc-breakdown dt:before{display:inline-block;content:"";width:9px;height:9px;border-radius:2px;background:var(--dot,#76d2c8)}
+.pc #pc-breakdown dd{font-weight:600;margin:0}
+.pc #pc-retries{color:#bed5df;margin-top:13px}
+.pc #pc-problem{font-size:16px;color:#ffd68e}
+.pc .pc-compare{margin:15px 0 0;padding:18px 24px;background:#fff5ec;border-radius:13px;color:#6d3814;overflow-wrap:anywhere}
+.pc .pc-compare h2{font-size:1rem}
+.pc .pc-compare p{color:#764923;font-size:13px;margin-top:6px}
+.pc #pc-delta{display:block;font-size:1.17rem;margin-top:4px}
+.pc #pc-pin{padding:6px 0;color:#803c11;text-decoration:underline;text-underline-offset:3px}
+.pc-actions{display:flex;gap:10px;margin-top:15px}
+.pc-actions button{border-radius:8px;border:1px solid var(--teal);padding:12px 22px;min-height:44px}
+.pc #pc-copy{flex:1;background:var(--teal);color:white}
+.pc #pc-copy:hover{background:#035d52}
+.pc #pc-status{color:var(--teal);font-weight:600}
+.pc .prose{max-width:780px;margin:42px auto 0;border-top:1px solid var(--line);color:var(--ink)}
+@media(max-width:1000px){
+ .pc-work{gap:16px}
+ .pc #pc-form,.pc .pc-summary{padding:21px 18px}
+ .pc-row{gap:11px 9px}
+ .pc-row label{font-size:12px}
+ .pc-usage strong{font-size:14px}
+}
+@media(max-width:800px){
+ .pc{padding-top:25px}
+ .pc-work{grid-template-columns:minmax(0,1fr)}
+ .pc .pc-output{display:contents}
+ .pc .pc-summary{grid-row:1}
+ .pc .pc-summary-top{grid-template-columns:minmax(0,1fr) min(36%,145px)}
+ .pc #pc-runs{margin-top:8px}
+ .pc .pc-compare,.pc .pc-actions,.pc #pc-status{margin-top:0}
+ .pc-usage{margin:12px 0 0;padding:10px 0;border-bottom:0}
+ .pc #pc-band{height:7px}
+ .pc #pc-breakdown{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px}
+ .pc #pc-breakdown>div{gap:5px}
+ .pc #pc-breakdown dt{gap:5px}
+ .pc #pc-retries{font-size:12px;margin-top:8px}
+}
+@media(max-width:450px){
+ .pc header{margin-bottom:16px}
+ .pc header p{font-size:14px}
+ .pc #pc-form,.pc .pc-summary,.pc .pc-compare{padding:16px 13px}
+ .pc-small,.pc-usage small{font-size:11px}
+ .pc-usage{grid-template-columns:1.1fr 1fr 1fr}
+ .pc-row input,.pc-row select{padding:8px 5px}
+ .pc #pc-part{font-size:15px}
+ .pc #pc-total{font-size:2.35rem}
+ .pc #pc-runs{font-size:13px}
+ .pc #pc-tail{padding:10px}
+ .pc .pc-actions button{padding:11px}
+}
+@media print{
+ body:has(#pc) :is(.site-header,.site-footer),.pc .pc-work,.pc .prose,.pc header p,.pc .pc-kicker{display:none!important}
+ .pc #pc-sheet{display:block!important;font:12pt/1.7 system-ui,sans-serif;white-space:pre-wrap;overflow-wrap:anywhere;background:white;color:#000}
+ .pc{width:100%;padding:0}
+ .pc h1{font-size:24pt}
+}
