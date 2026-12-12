@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+  <meta charset="utf-8"><meta name="robots" content="noindex,follow"><meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>MAE、RMSE、WAPE、MAPE 在线计算器 · 离线版</title>
+  <link rel="canonical" href="https://lynnlee1229.github.io/zh/traffic-forecast/">
+  <style>:root{--bg:#fff;--ink:#242424;--muted:#767676;--green:#0085a1;--line:#e8e8e8;--soft:#f7f8f9;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:30px}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}a{color:inherit;text-decoration:none}a:hover{color:var(--green)}button,input{font:inherit}a,button,input{touch-action:manipulation}a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #34adc5;outline-offset:4px}h1,h2,h3,p{margin-top:0}h1,h2,h3{line-height:1.3}h1{font-size:40px}h2{font-size:28px}h3{font-size:23px}.wrap{width:min(1100px,calc(100% - 56px));margin:auto}.site-header{height:78px;border-bottom:1px solid var(--line);background:#fff}.nav-wrap{padding:0 32px;height:100%;display:flex;justify-content:space-between;align-items:center}.brand{font-size:20px;font-weight:800;white-space:nowrap}nav{display:flex;gap:28px;align-items:center;font-size:12px;font-weight:750;letter-spacing:.035em}nav>a{text-transform:uppercase}.language-switch{display:flex;gap:10px;border-left:1px solid #bbb;padding-left:22px;font-size:12px;white-space:nowrap}.language-switch a[aria-current]{border-bottom:2px solid currentColor}.home .site-header{position:absolute;z-index:2;inset:0 0 auto;color:white;background:transparent;border:0}.home .site-header a:hover{color:#cdeff5}.home .language-switch{border-color:#ffffff66}.intro-header{background:#163c55;isolation:isolate;min-height:455px;display:flex;align-items:center;justify-content:center;text-align:center;color:white;position:relative}.home-cover,.home-cover img{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.home-cover{z-index:-1}.intro-header:before{content:"";position:absolute;inset:0;background:linear-gradient(#00121c33,#00121c0d)}.site-heading{position:relative;padding:110px 24px 80px;text-shadow:0 2px 14px #001e3580}.site-heading h1{font-size:80px;font-weight:800;letter-spacing:-2px;margin:0 0 14px}.site-heading p{font-size:19px;font-weight:300;margin:0}.blog-home{display:grid;grid-template-columns:minmax(0,760px) 240px;gap:70px;padding:55px 0 65px}.home-intro{padding-bottom:30px;border-bottom:1px solid var(--line);margin-bottom:30px}.eyebrow{color:var(--green);font-size:11px;line-height:1.6;letter-spacing:.09em;font-weight:750;text-transform:uppercase}.home-intro>p:nth-child(2){font-size:17px;line-height:1.8;margin-bottom:20px;color:#555}.topic-pills{display:flex;flex-wrap:wrap;gap:8px}.topic-pills a{border:1px solid #ccc;border-radius:16px;padding:3px 11px;font-size:11px;white-space:nowrap;color:#666}.topic-pills a:hover{border-color:var(--green);color:var(--green)}.section-heading{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:8px}.section-heading h2{font-size:17px;font-weight:700;margin:0;color:#666}.text-link{font-size:12px;color:var(--green)}.article-row{padding:26px 0;border-bottom:1px solid var(--line)}.article-row h3{font-size:26px;font-weight:750;letter-spacing:-.025em;line-height:1.35;margin:7px 0 11px}.article-row p{font-size:14px;line-height:1.8;color:#666;margin-bottom:10px}.article-row .eyebrow{font-size:10px}.row-meta{font:italic 12px/1.8 Georgia,"Times New Roman",serif;color:#888}.archive-button{display:inline-block;margin-top:30px;border:1px solid #ddd;padding:10px 20px;font-size:12px;font-weight:750;text-transform:uppercase;letter-spacing:.05em}.archive-button:hover{background:var(--green);border-color:var(--green);color:#fff}.home-sidebar{font-size:13px;color:#777}.home-sidebar section{padding:25px 0;border-top:1px solid var(--line)}.home-sidebar section:first-child{padding-top:0;border:0}.avatar-mark{border-radius:50%;margin-bottom:19px;object-fit:cover;image-rendering:pixelated}.home-sidebar h2{font-size:20px;color:#444;margin-bottom:8px}.home-sidebar strong{font-size:12px;font-weight:600;color:#777;display:block;margin-bottom:15px}.home-sidebar p{line-height:1.9;margin-bottom:16px}.home-sidebar h3{font-size:12px;letter-spacing:.05em;color:#888;margin-bottom:14px}.home-sidebar ul{list-style:none;margin:0;padding:0}.home-sidebar li{margin:8px 0}.sidebar-social{display:flex;gap:20px;margin-top:18px;font-size:12px;color:#555}.section{padding:50px 0 65px}.page-header{padding:10px 0 32px;max-width:850px}.page-header h1{font-size:40px;margin:14px 0 20px;letter-spacing:-.03em}.page-header>p:last-child{font-size:17px;line-height:1.8;color:#777}.page-shell{max-width:840px;padding:55px 0 70px}.topic-list{border-top:1px solid var(--line)}.topic-item{display:grid;grid-template-columns:42px 1fr 90px;gap:24px;align-items:start;padding:32px 0;border-bottom:1px solid var(--line)}.topic-number{font:12px/1.6 var(--mono);color:#aaa;padding-top:6px}.topic-item h3{margin:0 0 10px;font-size:24px}.topic-item p{color:#777;font-size:15px;margin-bottom:12px}.topic-keywords{color:#999;font:11px/1.6 var(--mono)}.topic-count{font-size:12px;color:#888;padding-top:7px;text-align:right;white-space:nowrap}.topic-intro{color:#777;margin-bottom:15px}.archive-group{display:grid;grid-template-columns:200px 1fr;gap:45px;margin-bottom:45px}.archive-group h2{font-size:21px;padding-top:28px;line-height:1.5}.archive-group h2 span{font-size:13px;color:#999}.article-shell{display:grid;grid-template-columns:minmax(0,790px) 210px;gap:55px;padding:55px 0 65px}.article-header h1{font-size:38px;line-height:1.3;margin:20px 0;letter-spacing:-.03em}.article-deck{color:#777;font-size:17px}.article-meta{display:flex;flex-wrap:wrap;gap:20px;font-size:11px;color:#888;padding:12px 0 22px;border-bottom:1px solid var(--line)}.article-language{display:inline-block;color:var(--green);font-size:12px;margin-top:16px}.notice{font-size:12px;color:#777;background:#f7f8f9;border-left:3px solid #ddd;padding:13px 17px;margin:24px 0 30px}.prose{font-size:16px;line-height:1.9;overflow-wrap:anywhere}.prose p{margin-bottom:22px}.prose h2{font-size:27px;line-height:1.4;margin:44px 0 20px;letter-spacing:-.015em}.prose h3{font-size:21px;margin:31px 0 16px}.prose h4{font-size:18px}.prose a{color:var(--green);text-decoration:underline;text-underline-offset:4px;text-decoration-color:#bed5dc}.prose ul,.prose ol{padding-left:24px}.prose li{margin-bottom:8px}.prose img{max-width:100%;height:auto}.prose pre{padding:20px;background:#f6f8fa!important;border:1px solid #e9edef;border-radius:4px;overflow-x:auto;font:12px/1.8 var(--mono);white-space:pre}.prose code{font-family:var(--mono);font-size:.85em;padding:2px 4px;background:#f1f3f4;border-radius:3px}.prose pre code{background:transparent;padding:0}.prose table{display:block;max-width:100%;overflow:auto;border-collapse:collapse;font-size:14px;margin:24px 0}.prose th,.prose td{border:1px solid #ddd;padding:10px 13px;min-width:110px;vertical-align:top}.prose th{background:#f5f7f8;text-align:left}.prose blockquote{margin:25px 0;border-left:4px solid #ddd;padding:5px 20px;color:#777}.prose blockquote p:last-child{margin:0}.article-toc{position:sticky;top:25px;align-self:start;max-height:85vh;overflow:auto;padding-top:7px}.article-toc nav{display:block;font-size:12px;font-weight:400;letter-spacing:0}.article-toc ul{padding-left:0;list-style:none}.article-toc li{margin:12px 0;line-height:1.6}.article-toc li ul{padding-left:12px;border-left:1px solid #ddd}.article-toc a{color:#888}.article-toc a:hover{color:var(--green)}.article-end{border-top:1px solid var(--line);margin-top:45px;padding-top:25px;display:flex;justify-content:space-between;gap:15px;font-size:12px;color:var(--green)}.site-footer{width:min(1100px,calc(100% - 56px));margin:0 auto;padding:35px 0 42px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:start;gap:20px;font-size:12px;color:#888}.footer-brand{font-size:16px;font-weight:700;color:#555}.site-footer p{margin:6px 0}.footer-links{display:flex;gap:25px;padding-top:4px}.site-footer small{text-align:right;font-size:11px}.button{display:inline-flex;align-items:center;justify-content:center;background:var(--green);color:#fff;border:1px solid var(--green);padding:12px 20px;font-size:14px;font-weight:650;cursor:pointer}.button:hover{color:#fff;background:#00697f}.search-page{max-width:850px;min-height:65vh}#search-form{display:flex;gap:12px}#search-input{min-width:0;flex:1;padding:13px 17px;background:#fff;border:1px solid #bbb}#search-status{font-size:13px;color:#888;margin:20px 0}.skip,.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.skip:focus{width:auto;height:auto;clip-path:none;top:8px;left:10px;background:#fff;color:#333;padding:10px;z-index:10}
+@media(max-width:1000px){.blog-home{grid-template-columns:minmax(0,1fr) 210px;gap:40px}.article-shell{grid-template-columns:minmax(0,1fr) 180px;gap:35px}.nav-wrap{padding:0 24px}nav{gap:20px}}
+@media(max-width:780px){.blog-home{grid-template-columns:1fr;padding-top:35px;gap:40px}.home-sidebar{display:grid;grid-template-columns:1fr 1fr;gap:28px}.home-sidebar section:first-child{grid-column:span 2}.article-shell{display:block}.article-toc{display:none}.archive-group{grid-template-columns:1fr;gap:0}.intro-header{min-height:370px}.site-heading h1{font-size:62px}.site-heading{padding-top:100px}.site-header{height:auto;min-height:80px}.nav-wrap{flex-wrap:wrap;gap:10px;padding:18px 24px}nav{gap:18px;flex-wrap:wrap}.language-switch{padding-left:15px}.site-footer{flex-wrap:wrap}.site-footer small{text-align:left}}
+@media(max-width:520px){.wrap,.site-footer{width:calc(100% - 40px)}.nav-wrap{padding:15px 20px;display:block}.brand{font-size:19px}.nav-wrap nav{margin-top:12px;gap:17px;font-size:10px;justify-content:flex-start}.language-switch{font-size:10px;gap:8px;padding-left:13px}.intro-header{min-height:355px}.home-cover img{object-position:59% center}.site-heading{padding:133px 20px 70px}.site-heading h1{font-size:47px;letter-spacing:-1px}.site-heading p{font-size:16px}.home-intro>p:nth-child(2){font-size:15px}.topic-pills{gap:7px}.topic-pills a{font-size:10px}.article-row h3{font-size:23px;line-height:1.4}.article-row p{font-size:13px}.row-meta{font-size:11px}.blog-home{padding-top:30px}.home-sidebar{gap:22px}.home-sidebar h2{font-size:22px}.section{padding-top:35px}.page-header h1{font-size:33px}.page-header>p:last-child{font-size:15px}.topic-item{grid-template-columns:24px 1fr;gap:15px;padding:25px 0}.topic-item h3{font-size:22px}.topic-item p{font-size:14px}.topic-count{grid-column:2;text-align:left;padding:0}.topic-keywords{font-size:10px}.page-shell{padding-top:35px}.article-shell{padding-top:32px}.article-header h1{font-size:30px;line-height:1.35}.article-deck{font-size:15px}.article-meta{gap:12px;font-size:10px}.prose{font-size:15px}.prose h2{font-size:24px}.prose h3{font-size:20px}.prose pre{font-size:11px;padding:13px}.notice{font-size:11px}.site-footer{display:block}.footer-links{margin:20px 0}.site-footer small{display:block}#search-form{gap:8px}#search-form .button{padding:10px 13px;font-size:12px;white-space:nowrap}.section-heading h2{font-size:16px}.text-link{font-size:11px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.worked-examples{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:16px 26px;margin-top:24px;font-weight:400;letter-spacing:normal}
+.worked-examples a{display:grid;align-content:start;gap:4px;border-left:2px solid var(--green);padding-left:14px;font-size:1rem;line-height:1.45;text-transform:none}
+.worked-examples span{font-size:.9rem;color:#4d555b}
+.worked-examples a:is(:hover,:focus-visible) span{text-decoration:underline}
+@media(max-width:640px){.worked-examples{grid-template-columns:1fr}}
+.home .intro-header:before{background:linear-gradient(#00121c85,#00121c30 50%,#00121c20)}
+.home-intro .topic-pills a{font-size:.8125rem;padding:4px 11px}
+.home-intro .resource-links{font-size:.9375rem}
+@media(max-width:520px){
+  .nav-wrap{position:relative}
+  .nav-wrap .language-switch{position:absolute;right:20px;top:20px;padding:0;border:0;font-size:.8125rem}
+  .nav-wrap nav{gap:6px 12px;justify-content:space-between;font-size:.875rem;letter-spacing:normal}
+  .nav-wrap nav>a{padding-block:4px;text-transform:none}
+  .site-heading h1{font-size:clamp(2rem,11.8vw,2.9375rem)}
+}
+@media(max-width:370px){.nav-wrap nav{font-size:.75rem;gap:4px}}
+
+.learning-labs{margin:0 0 38px;padding:0 0 34px;border-bottom:1px solid var(--line);scroll-margin-top:24px}.learning-labs>h2{font-size:25px;line-height:1.35;margin:8px 0 12px;letter-spacing:-.02em}.labs-intro{font-size:14px;color:#666;line-height:1.8;margin:0 0 20px}.lab-cards{display:grid;gap:16px}.lab-card{background:var(--soft);border:1px solid var(--line);padding:22px}.lab-card h3{font-size:23px;line-height:1.4;letter-spacing:-.02em;margin:7px 0 12px}.lab-card>p:not(.eyebrow){font-size:14px;line-height:1.8;color:#666;margin:0 0 18px}.lab-links{display:flex;gap:18px;flex-wrap:wrap;align-items:center;font-size:12px}.lab-links a{color:var(--green)}.lab-links .lab-primary{font-weight:750}.lab-links span{color:#888;margin-left:auto;font:11px var(--mono)}@media(max-width:520px){.learning-labs>h2{font-size:23px}.lab-card{padding:18px}.lab-card h3{font-size:21px}.lab-links{gap:14px}.lab-links span{margin-left:0}}
+
+.resource-links{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:18px;font-size:12px;color:var(--green)}
+.home-projects li span{font:11px var(--mono);color:#888;margin:0 5px}.home-projects>.text-link{display:inline-block;margin-top:12px}.project-categories{display:flex;flex-wrap:wrap;gap:12px;font-size:13px;font-weight:600;letter-spacing:0}.project-categories a{border:1px solid var(--line);padding:7px 14px;border-radius:4px;text-transform:none}.project-categories span{margin-left:8px;color:var(--muted);font:11px var(--mono)}.project-tools{margin-bottom:38px;padding-bottom:34px;border-bottom:1px solid var(--line);scroll-margin-top:24px}.project-tools>h2{font-size:25px;margin:8px 0 12px;letter-spacing:-.02em}.tool-grid{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.tool-card{display:flex;flex-direction:column;height:100%;padding:22px;border:1px solid var(--line);background:var(--soft)}.tool-card:hover{border-color:var(--green)}.tool-card h3{font-size:20px;margin:0 0 10px}.tool-card p{font-size:14px;color:#666;margin:0 0 20px;line-height:1.8}.tool-card>span{font-size:12px;font-weight:650;color:var(--green);margin-top:auto}.projects-page .learning-labs{border:0;margin-bottom:0;padding-bottom:0}.projects-page .lab-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.projects-page .lab-card{display:flex;flex-direction:column}.projects-page .lab-links{margin-top:auto}.inner-page nav>a[aria-current=page]{color:var(--green)}@media(max-width:780px){.tool-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.projects-page .lab-cards{grid-template-columns:1fr}}@media(max-width:520px){.tool-grid{grid-template-columns:1fr}.tool-card{padding:18px}.project-tools>h2{font-size:23px}}
+
+.home-intro .resource-links{flex-wrap:wrap}
+.calc-links{padding:22px 0 12px;border-top:1px solid var(--line);margin-top:24px}
+.calc-links.wrap{margin-bottom:44px}
+.calc-links h2{font-size:18px;letter-spacing:-.015em;margin:0 0 10px}
+.calc-links ul{display:flex;flex-wrap:wrap;column-gap:22px;row-gap:7px;list-style:none;padding:0;margin:0}
+.calc-links a{display:inline-block;font-weight:600;font-size:14px;color:#006b80;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#b0cfd4}
+.calc-links a:hover{text-decoration-color:currentColor}
+.calc-links details{color:#52565b;margin-top:21px;font-size:14px;max-width:74ch}
+.calc-links summary{cursor:pointer;width:fit-content}
+.calc-links details p{margin:8px 0}
+.calc-links label{cursor:pointer}
+@media print{.calc-links{display:none}}
+
+  .fc{padding:42px 0 72px;color:#16364a;--teal:#006a70;--border:#d4e0e3}
+.fc [hidden]{display:none!important}
+.fc h1{font-size:clamp(1.8rem,4.1vw,3rem);letter-spacing:-.042em;line-height:1.16;margin:12px 0}
+.fc header>p:last-child{color:#435868;margin:0 0 24px}
+.fc-tabs,.fc-steps,.fc-links,.fc-key{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.fc button{border:1px solid #bcced3;border-radius:7px;background:white;color:#16455c;cursor:pointer;font-family:inherit;padding:9px 14px;font-size:14px;font-weight:600;line-height:1.45}
+.fc button:hover{border-color:var(--teal);background:#eef8f7}
+.fc button[aria-pressed=true],.fc #fc-copy{background:var(--teal);color:white;border-color:var(--teal)}
+.fc button:focus-visible,.fc textarea:focus-visible{outline:3px solid #db7a3c;outline-offset:3px}
+#fc-work{display:grid;grid-template-columns:1.1fr 1fr;margin:18px 0 0;border:1px solid var(--border);border-radius:16px;overflow:hidden}
+.fc-input,.fc-result{padding:clamp(18px,3vw,34px);min-width:0}
+.fc-input{background:#f0f7f7}
+#fc-work h2,#fc-paste label{font-size:1.25rem;line-height:1.4;font-weight:680;margin:0}
+.fc-muted{color:#516672;font-size:14px;margin:4px 0 16px}
+.fc-key{font-size:13px;font-weight:600;gap:16px}
+.fc-key span:before{display:inline-block;content:"";width:13px;height:10px;background:#95cfd2;margin-right:6px}
+.fc-key span:nth-child(2):before,.fc-key span:nth-child(3):before{background:none;border-top:2px dashed #a65424;height:3px}
+.fc-key span:nth-child(3):before{border-top:2px solid #154b69}
+#fc-chart{display:block;width:100%;font-size:14px;fill:#40566b;margin:12px 0 20px}
+#fc-adjust label{display:flex;justify-content:space-between;font-size:14px;font-weight:600}
+#sun-out{color:var(--teal);font-size:18px}
+#sun{width:100%;accent-color:var(--teal);margin:0 0 14px;min-height:28px}
+.fc-steps button{font-size:13px;padding:7px 12px}
+.fc textarea{width:100%;font:1rem/1.65 var(--mono);resize:vertical;border:1px solid #88a4ae;border-radius:6px;padding:14px;margin-bottom:12px;white-space:pre}
+#fc-error{color:#982f16}
+.fc table{font-variant-numeric:tabular-nums;border-collapse:collapse;text-align:right;width:100%}
+.fc th,.fc td{padding:10px 5px;border-bottom:1px solid var(--border);white-space:nowrap}
+.fc tr>:first-child{text-align:left}
+.fc th{font-size:14px;font-weight:600}
+.fc thead{color:#526a7a}
+#fc-scores{margin:20px 0}
+#fc-scores td{font-size:clamp(.93rem,2.1vw,1.25rem);font-weight:650}
+#fc-scores tr>:nth-child(3){color:var(--teal)}
+#fc-note{padding:12px 15px;background:#fff4e7;border-left:3px solid #c66d33;color:#71401f;font-size:.94rem;margin:18px 0 24px}
+#fc-state{margin:8px 0 0;font-size:.9rem}
+#fc-details{padding:16px 0;border-bottom:1px solid var(--border)}
+#fc-details>div{overflow:auto}
+.fc summary{cursor:pointer;font-size:.93rem}
+.fc-links{gap:6px 24px;margin:18px 0 40px}
+.fc-links a{color:var(--teal);font-size:.93rem;text-decoration:underline;text-underline-offset:3px}
+.fc .prose{max-width:770px;margin:auto;color:var(--ink)}
+@media(max-width:820px){#fc-work{grid-template-columns:1fr}.fc{padding-top:26px}.fc-key{gap:10px}.fc button{padding:8px 10px}.fc-steps{gap:6px}}
+@media(max-width:410px){.fc-result,.fc-input{padding:16px 12px}.fc th{font-size:12px}.fc td,.fc th{padding:10px 2px}.fc-steps button{font-size:12px;padding:8px}.fc h1{font-size:1.75rem}.fc-key{font-size:12px}}
+
+  .tool-extras{margin:24px auto 28px;font:400 14px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;color:#39474a;max-width:880px}
+.tool-extras .tool-save,.tool-offline{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.tool-extras .tool-save{border-block:1px solid #dde1df;padding:18px 0}
+.tool-extras .tool-save div{flex:1 1 280px}
+.tool-extras .tool-save strong{font-weight:650;font-size:17px;color:#263738}
+.tool-extras .tool-save p,.tool-extras details.tool-support p{color:#4b5a5d;font-size:14px;line-height:1.65;margin:3px 0 0}
+.tool-extras .tool-save a,.tool-offline a{font-weight:650;color:#006779;text-decoration:underline;text-underline-offset:4px}
+.tool-extras .tool-support{padding:12px 0;margin:0;border:0;background:transparent}
+.tool-extras .tool-support summary{font-size:14px;line-height:1.6;font-weight:550;cursor:pointer;width:fit-content;color:#425458}
+.tool-extras details.tool-support p{max-width:72ch;margin-top:8px}
+.tool-extras form[data-support]{display:flex;gap:9px;flex-wrap:wrap;margin:13px 0;padding:0;border:0;background:none}
+.tool-extras form[data-support] button{background:#fff;color:#244257;border:1px solid #aebdc4;border-radius:7px;font-size:14px;font-weight:600;line-height:1.5;cursor:pointer;padding:10px 14px;min-height:44px}
+.tool-extras form[data-support] button:hover{border-color:#244257;background:#eaf6f7}
+.tool-offline{font-size:14px;margin-top:18px;color:#44575c}
+@media print{.tool-extras,.tool-offline{display:none!important}}
+
+  </style>
+</head><body class="inner-page">
+  <div class="tool-offline wrap">离线版 · 无统计，外部链接需联网
+    <a href="https://lynnlee1229.github.io/zh/traffic-forecast/">Lynn Lee · 在线版 ↗</a></div>
+  <main id="main">
+
+
+<article class="wrap fc">
+<header>
+  <p class="eyebrow">时间序列 / 预测误差</p>
+  <h1>MAE、RMSE、WAPE、MAPE 在线计算器</h1>
+  <p>粘贴两列数据，或把示例中的周日客流从 0 改成 1。计算在浏览器内完成。</p>
+</header>
+<div class="fc-tabs" hidden>
+  <button id="example-mode" aria-pressed="true">客流示例</button>
+  <button id="paste-mode" aria-pressed="false">用我的数据</button>
+</div>
+<section id="fc-work" aria-label="误差计算">
+  <div class="fc-input">
+   <div id="fc-example">
+    <h2>云桥站 · 一周进站量</h2>
+    <p class="fc-muted">模拟数据 · 2026 年 11 月 16–22 日</p>
+    <div class="fc-key"><span>实际</span><span>昨日</span><span>上周同日</span></div>
+    <svg viewBox="0 0 460 206" aria-hidden="true" id="fc-chart" hidden></svg>
+    <div id="fc-adjust" hidden>
+      <label for="sun">周日实际进站量 <output id="sun-out" for="sun">0</output></label>
+      <input type="range" id="sun" min="0" max="160" value="0">
+      <div class="fc-steps"><button data-value="0">归零</button><button data-value="1">改成 1</button><button data-value="55">与上周相同 · 55</button></div>
+    </div>
+   </div>
+   <div id="fc-paste" hidden>
+    <label for="pairs">第一列实际值，第二列预测值</label>
+    <p id="paste-help" class="fc-muted">从表格粘贴最多 10,000 行数字。两列间用逗号、空格或制表符分隔，去掉表头与千位分隔符。</p>
+    <textarea id="pairs" spellcheck="false" rows="7" autocomplete="off" aria-describedby="paste-help" placeholder="110,105&#10;120,115&#10;0,55"></textarea>
+    <div class="fc-steps"><button id="load-pairs">填入示例</button><button id="clear-pairs">清空</button></div>
+    <p role="alert" id="fc-error"></p>
+   </div>
+  </div>
+  <div class="fc-result">
+   <h2 id="fc-name">两种预测相差多少？</h2>
+   <div aria-live="polite" aria-atomic="true">
+   <table id="fc-scores">
+     <thead><tr><th scope="col">指标</th><th scope="col">昨日</th><th scope="col">上周同日</th></tr></thead>
+     <tbody>
+      <tr><th scope="row">MAE</th><td>30.71</td><td>12.14</td></tr>
+      <tr><th scope="row">RMSE</th><td>41.96</td><td>21.30</td></tr>
+      <tr><th scope="row">WAPE</th><td>31.16%</td><td>12.32%</td></tr>
+      <tr><th scope="row">MAPE*</th><td>27.12%</td><td>4.57%</td></tr>
+     </tbody>
+   </table>
+   <p id="fc-note">* MAPE 只计了 6/7 天。上周同日法在周日错了 55 人次，这部分没算进去。</p>
+   </div>
+   <button id="fc-copy" data-finish="copy" hidden>复制结果</button>
+   <button id="fc-share" hidden>复制示例链接</button>
+   <p id="fc-state" role="status"></p>
+  </div>
+</section>
+<aside class="tool-extras" aria-label="使用与支持">
+  
+  
+  
+  <details class="tool-support">
+    <summary>这个工具帮到你了？自愿支持一次</summary>
+    <p>所有功能免费。自愿为本次工具使用付费，无订阅、无额外权益。选择美元金额后会在新窗口打开 PayPal，付款前请核对工具名称和金额。</p>
+    <form data-support method="post" action="https://www.paypal.com/cgi-bin/webscr" target="_blank" rel="noopener noreferrer">
+      <input type="hidden" name="cmd" value="_xclick">
+      <input type="hidden" name="business" value="BPW6TGLTG6J9A">
+      <input type="hidden" name="item_name" value="Forecast error calculator - optional payment for tool use">
+      <input type="hidden" name="currency_code" value="USD">
+      <input type="hidden" name="no_shipping" value="1">
+      <input type="hidden" name="no_note" value="1">
+      <button type="submit" name="amount" value="1.00">PayPal · US&#36;1 ↗</button><button type="submit" name="amount" value="3.00">PayPal · US&#36;3 ↗</button><button type="submit" name="amount" value="5.00">PayPal · US&#36;5 ↗</button>
+    </form>
+    <p>需要联网。PayPal 会处理付款，网站不接收银行卡信息。若页面异常，直接关闭即可。已付款的问题请通过 PayPal 交易详情联系卖家。</p>
+  </details>
+  
+</aside>
+
+<details id="fc-details" hidden><summary>查看逐日数据与绝对误差</summary>
+ <div tabindex="0"><table><thead><tr><th scope="col">日期</th><th scope="col">实际</th><th scope="col">昨日</th><th scope="col">误差</th><th scope="col">上周同日</th><th scope="col">误差</th></tr></thead><tbody id="daily"></tbody></table></div>
+</details>
+<div class="fc-links">
+  <a href="https://lynnlee1229.github.io/assets/traffic.csv" download="traffic.csv">下载原始示例 CSV ↓</a>
+  <a href="https://tablerescue-lynn.lynnzlli1229.chatgpt.site/?sample=traffic&amp;src=forecast&amp;lang=zh">用 TableRescue 核对站点编号 0017 ↗</a>
+  <a href="https://colab.research.google.com/github/lynnlee1229/TrafficFlowPredictionResources/blob/master/baseline.ipynb">在 Colab 复算 ↗</a>
+  <a href="https://github.com/lynnlee1229/TrafficFlowPredictionResources">源码与测试 ↗</a>
+</div>
+<div class="prose"><h2 id="一周里哪一天最值得查">一周里，哪一天最值得查？</h2>
+<p>先看模拟的云桥站。11 月 16 日到 21 日，按上周同日进站量预测，每天都只差 5 人次。22 日实际进站量为零，预测却是 55。七天里，这一天就占了绝对误差的 <strong>55 ÷ 85 ≈ 65%</strong>。排除零值再算 MAPE，恰好漏掉了它。</p>
+<p>把周日从 0 调到 1。预测仍然是 55，少错了 1 人次，当天的百分比误差却变成 <strong>5,400%</strong>。查看原始记录时，先确认那天是否真的停运。如果是采集缺失，应标记为缺失并重新评估，不能直接补零。</p>
+<h2 id="怎样复算这两个结果">怎样复算这两个结果？</h2>
+<p>数据覆盖 2026 年 11 月 2 日至 22 日。最后七天，每天各做一次次日预测。比如预测周一时，一种方法取周日的 55，另一种取上周一的 105。实际值 110 公布后，才用它预测周二。一次提前预测整周时，不能使用还没发生的周一数据。</p>
+<ul>
+<li><strong>MAE</strong> 把每天的绝对误差相加再除以天数。上周同日法得到 85 ÷ 7 ≈ 12.14 人次。</li>
+<li><strong>RMSE</strong> 把误差平方后取平均，再开平方。它对单日大偏差更敏感。</li>
+<li><strong>WAPE</strong> 用绝对误差总和除以实际值绝对值的总和，本例为 85 ÷ 690 ≈ 12.32%。实际值全为零时没有定义。</li>
+<li><strong>MAPE</strong> 是逐行绝对百分比误差的平均值。真实值为零时该行无法计算。本页只对非零行取平均并显示参与行数。对比不同时间窗口时，先看纳入了哪些天。</li>
+</ul>
+<p>继续阅读 <a href="https://otexts.com/fpp3/toolbox.html" rel="noopener noreferrer">Hyndman 和 Athanasopoulos 的预测评估方法</a>
+及 <a href="https://robjhyndman.com/hyndsight/wape.html" rel="noopener noreferrer">Hyndman 对 WAPE 适用条件的讨论</a>
+。还可以浏览<a href="https://lynnlee1229.github.io/zh/post/trafficflow/">交通流预测资料库</a>
+。</p>
+</div>
+</article>
+</main>
+  <script>(()=>{function v(e){if(!e.length)throw new Error("No observations");let r=0,s=0,c=0,n=0,a=0;for(let[t,l]of e){let u=Math.abs(t-l);r+=u,s+=u*u,c+=Math.abs(t),t!==0&&(n+=u/Math.abs(t),a++)}return{mae:r/e.length,rmse:Math.sqrt(s/e.length),wape:c?r/c*100:null,mape:a?n/a*100:null,included:a}}function k(e){if(e.length>5e5)throw new RangeError;let r=[],s=/^[+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?$/i;for(let[c,n]of e.split(/\r\n?|\n/).entries()){if(!n.trim())continue;let a=n.includes(",")?n.split(",").map(t=>t.trim()):n.includes("	")?n.split("	").map(t=>t.trim()):n.trim().split(/ +/);if(a.length!==2||a.some(t=>!s.test(t)||Math.abs(+t)>1e100||(+t!=0?Math.abs(+t)<1e-100:/[1-9]/.test(t.split(/e/i)[0]))))throw new Error(String(c+1));if(r.push(a.map(Number)),r.length>1e4)throw new RangeError}return r}function w(e){let r=[100,110,115,120,125,60,50,105,115,120,125,130,65,55,110,120,125,130,135,70,e];return r.slice(14).map((s,c)=>[s,r[c+13],r[c+7]])}var o=e=>document.getElementById(e),S=document.documentElement.lang.startsWith("zh"),d=(e,r)=>S?r:e,g=o("fc-chart"),f=o("sun"),p=o("pairs"),m=o("fc-scores"),A=[...m.rows[0].cells].map(e=>e.textContent),j=o("fc-name").textContent,q=d(["Mon","Tue","Wed","Thu","Fri","Sat","Sun"],[..."\u4E00\u4E8C\u4E09\u56DB\u4E94\u516D\u65E5"]),i=!1;function R(e){let r=n=>46+64*n,s=n=>174-n,c=(n,a,t="")=>{let l=document.createElementNS("http://www.w3.org/2000/svg",n);for(let[u,h]of Object.entries(a))l.setAttribute(u,h);l.textContent=t,g.append(l)};g.replaceChildren();for(let n=0;n<=160;n+=40)c("text",{x:28,y:s(n)+5,"text-anchor":"end"},n),c("line",{x1:36,x2:455,y1:s(n),y2:s(n),stroke:"#d8e1e3"});e.forEach(([n],a)=>{c("rect",{x:r(a)-12,y:s(n),width:24,height:Math.max(2,n),rx:2,fill:"#95cfd2"}),c("text",{x:r(a),y:200,"text-anchor":"middle"},q[a])});for(let[n,a]of[[1,"#a65424"],[2,"#154b69"]])c("polyline",{points:e.map((t,l)=>[r(l),s(t[n])].join(",")).join(" "),fill:"none",stroke:a,"stroke-width":2.5,"stroke-dasharray":n===1?"6 4":"none"}),e.forEach((t,l)=>c("circle",{cx:r(l),cy:s(t[n]),r:4,fill:a}));o("daily").replaceChildren(),e.forEach(([n,a,t],l)=>{let u=o("daily").insertRow();for(let h of["11/"+(16+l),n,a,Math.abs(n-a),t,Math.abs(n-t)])u.insertCell().textContent=h})}function b(e){return e!==0&&(Math.abs(e)<.005||Math.abs(e)>=1e6)?e.toExponential(2):e.toFixed(2)}function x(){o("fc-state").textContent="",o("fc-error").textContent="";let e=[];if(i)try{e=k(p.value)}catch(t){o("fc-error").textContent=t instanceof RangeError?d("Limit of 10,000 rows and 500,000 characters.","\u6700\u591A 10,000 \u884C\u3001500,000 \u4E2A\u5B57\u7B26\u3002"):d("Check line "+t.message+". Enter exactly two numbers.","\u7B2C "+t.message+" \u884C\u683C\u5F0F\u6709\u8BEF\uFF0C\u8BF7\u586B\u5199\u4E24\u4E2A\u6709\u6548\u6570\u5B57\u3002")}else e=w(Number(f.value)),o("sun-out").value=f.value,R(e);let r=e.length>0;m.hidden=o("fc-copy").hidden=!r,o("fc-share").hidden=i;let s=o("fc-note");if(!r){s.textContent=d("Enter a pair of numbers on each line.","\u6BCF\u884C\u586B\u4E00\u5BF9\u6570\u5B57\u540E\u5373\u53EF\u67E5\u770B\u7ED3\u679C\u3002");return}let c=(i?[1]:[1,2]).map(t=>v(e.map(l=>[l[0],l[t]])));for(let t of m.rows)t.cells[2].hidden=i;m.rows[0].cells[1].textContent=i?d("Result","\u7ED3\u679C"):A[1],c.forEach((t,l)=>{["mae","rmse","wape","mape"].forEach((u,h)=>{let C=t[u];m.rows[h+1].cells[l+1].textContent=C===null?"\u2014":b(C)+(h>1?"%":"")})});let n=c[0].included,a=n+"/"+e.length;if(s.textContent=d("* MAPE uses "+a+" rows with nonzero actuals.","* MAPE \u8BA1\u5165\u4E86 "+a+" \u884C\u5B9E\u9645\u503C\u975E\u96F6\u7684\u6570\u636E\u3002"),!n)s.textContent+=d(" All actuals are zero. Both percentages are undefined.","\u5168\u90E8\u5B9E\u9645\u503C\u4E3A\u96F6\uFF0C\u4E24\u9879\u767E\u5206\u6BD4\u5747\u65E0\u5B9A\u4E49\u3002");else if(!i){let t=Math.abs(+f.value-55);s.textContent+=+f.value==0?d(" It skips the weekly baseline\u2019s largest miss of 55 entries on Sunday.","\u4E0A\u5468\u540C\u65E5\u6CD5\u5728\u5468\u65E5\u9519\u4E86 55 \u4EBA\u6B21\uFF0C\u8FD9\u7B14\u6700\u5927\u7684\u8BEF\u5DEE\u88AB\u8DF3\u8FC7\u4E86\u3002"):d(" Sunday\u2019s error for last week\u2019s forecast is "+t+" ("+b(100*t/+f.value)+"%).","\u4E0A\u5468\u540C\u65E5\u6CD5\u5728\u5468\u65E5\u7684\u7EDD\u5BF9\u8BEF\u5DEE\u4E3A "+t+" \u4EBA\u6B21\uFF0C\u5F53\u5929\u767E\u5206\u6BD4\u8BEF\u5DEE\u4E3A "+b(100*t/+f.value)+"%\u3002")}}function y(e){i=e,o("example-mode").setAttribute("aria-pressed",String(!i)),o("paste-mode").setAttribute("aria-pressed",String(i)),o("fc-example").hidden=o("fc-details").hidden=i,o("fc-paste").hidden=!i,o("fc-name").textContent=i?d("Forecast errors","\u9884\u6D4B\u8BEF\u5DEE"):j,x(),i&&p.focus()}async function E(e){try{await navigator.clipboard.writeText(e),o("fc-state").textContent=d("Copied","\u5DF2\u590D\u5236")}catch{o("fc-state").textContent=d("Clipboard unavailable. Select the text to copy it.","\u526A\u8D34\u677F\u4E0D\u53EF\u7528\uFF0C\u8BF7\u624B\u52A8\u590D\u5236\u3002")}}o("fc-copy").onclick=()=>E([...m.rows].map(e=>[...e.cells].filter(r=>!r.hidden).map(r=>r.textContent).join("	")).join(`
+`)+`
+`+o("fc-note").textContent);o("fc-share").onclick=()=>E(document.querySelector("link[rel=canonical]").href+"#sun="+f.value);o("paste-mode").onclick=()=>y(!0);o("example-mode").onclick=()=>y(!1);o("load-pairs").onclick=()=>{p.value=w(0).map(([e,,r])=>e+","+r).join(`
+`),x()};o("clear-pairs").onclick=()=>{p.value="",x(),p.focus()};for(let e of document.querySelectorAll("#fc-adjust button"))e.onclick=()=>{f.value=e.dataset.value,x()};f.oninput=p.oninput=x;function M(){let e=location.hash.match(/^#sun=(\d{1,3})$/);f.value=e&&+e[1]<=160?e[1]:"0",y(!1)}window.addEventListener("hashchange",M);document.querySelector(".fc-tabs").hidden=o("fc-adjust").hidden=!1;g.removeAttribute("hidden");M();})();
+</script>
+</body></html>

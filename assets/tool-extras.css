@@ -1,0 +1,15 @@
+.tool-extras{margin:24px auto 28px;font:400 14px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;color:#39474a;max-width:880px}
+.tool-extras .tool-save,.tool-offline{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.tool-extras .tool-save{border-block:1px solid #dde1df;padding:18px 0}
+.tool-extras .tool-save div{flex:1 1 280px}
+.tool-extras .tool-save strong{font-weight:650;font-size:17px;color:#263738}
+.tool-extras .tool-save p,.tool-extras details.tool-support p{color:#4b5a5d;font-size:14px;line-height:1.65;margin:3px 0 0}
+.tool-extras .tool-save a,.tool-offline a{font-weight:650;color:#006779;text-decoration:underline;text-underline-offset:4px}
+.tool-extras .tool-support{padding:12px 0;margin:0;border:0;background:transparent}
+.tool-extras .tool-support summary{font-size:14px;line-height:1.6;font-weight:550;cursor:pointer;width:fit-content;color:#425458}
+.tool-extras details.tool-support p{max-width:72ch;margin-top:8px}
+.tool-extras form[data-support]{display:flex;gap:9px;flex-wrap:wrap;margin:13px 0;padding:0;border:0;background:none}
+.tool-extras form[data-support] button{background:#fff;color:#244257;border:1px solid #aebdc4;border-radius:7px;font-size:14px;font-weight:600;line-height:1.5;cursor:pointer;padding:10px 14px;min-height:44px}
+.tool-extras form[data-support] button:hover{border-color:#244257;background:#eaf6f7}
+.tool-offline{font-size:14px;margin-top:18px;color:#44575c}
+@media print{.tool-extras,.tool-offline{display:none!important}}

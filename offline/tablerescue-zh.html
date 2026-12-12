@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CSV 转 Excel，保留前导零和 18 位订单号 | TableRescue</title>
+<meta name="description" content="在线检查 CSV 里的长编号、前导零和科学计数法，把所有单元格按文本写入 XLSX。支持分号分隔、UTF-8 和 GB18030，文件留在本机。">
+<meta name="theme-color" content="#f6f3eb">
+
+
+
+
+
+
+
+
+
+
+
+
+
+<meta name="robots" content="noindex,follow">
+<meta name="referrer" content="no-referrer">
+<link rel="canonical" href="https://lynnlee1229.github.io/zh/offline-tools/">
+<style>:root{--paper:#f6f3eb;--ink:#233e35;--muted:#748077;--line:#dfdfd2;--green:#246252;--orange:#c7793e}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif}button,textarea,select,input{font:inherit}button,a,summary,textarea,select{outline-offset:4px}button{cursor:pointer}button:disabled{opacity:.45;cursor:not-allowed}a{color:inherit}header{max-width:1260px;display:flex;justify-content:space-between;align-items:center;padding:25px 40px;margin:auto;border-bottom:1px solid var(--line)}.brand{font-size:24px;font-weight:700;display:flex;gap:10px;align-items:center;text-decoration:none;letter-spacing:-.9px}.mark{font-size:31px;color:var(--green);line-height:1}.brand-tag{font-size:8px;letter-spacing:1.4px;border-left:1px solid #bbc4b8;padding-left:14px;margin-left:6px;max-width:65px;line-height:1.4;color:#7d887a}nav{display:flex;gap:24px;align-items:center;font-size:12px}nav a{text-decoration:none}nav button{border:1px solid #ccd3c6;border-radius:30px;padding:6px 14px;background:transparent;color:var(--ink)}main{max-width:1180px;margin:auto;padding:0 30px}.hero{display:grid;grid-template-columns:1.3fr 1fr;gap:75px;padding:56px 0 43px;align-items:center}.eyebrow{font-size:10px;font-weight:700;letter-spacing:2px;color:#8b7857;margin:0 0 17px}h1{font-size:clamp(40px,5.5vw,70px);font-weight:550;letter-spacing:-3.2px;line-height:1.02;margin:0 0 21px}h1 em{font-family:Georgia,"Times New Roman",serif;font-weight:400;color:var(--green)}.intro{color:#6b796d;font-size:15px;line-height:1.8;max-width:510px;margin:0 0 20px}.badges{display:flex;flex-wrap:wrap;gap:14px;font-size:10px;color:#66816c;font-weight:600}.badges span:before{content:'●';font-size:6px;vertical-align:middle;margin-right:6px}.mini-table{max-width:340px;width:100%;justify-self:end;transform:rotate(-3deg);background:#fffdf7;border:1px solid #bfcab9;border-radius:6px;box-shadow:10px 12px 0 #e8e8da;padding:20px 22px}.table-caption{font:9px monospace;letter-spacing:1.8px;margin-bottom:20px;color:#6a8568}.table-caption i{display:inline-block;width:7px;height:7px;background:#93b573;border-radius:50%;margin-right:8px}.tr{display:grid;grid-template-columns:1fr 1.2fr 1fr;font:11px/1.3 monospace}.tr>*{border:1px solid #e1e5d9;margin-right:-1px;margin-bottom:-1px;padding:12px 10px}.tr:first-of-type{background:#eef1e8;color:#9aa58c}.tr b{font-weight:500;background:#f7f8ef}.tr .ok{color:#5a8e5c}.table-footer{font:9px monospace;letter-spacing:1.2px;color:#a18f70;padding-top:22px}.tool{display:grid;grid-template-columns:1fr 1fr;background:#fffdf8;border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 8px 30px #3b493204}.input-panel,.result-panel{padding:25px;min-width:0}.result-panel{background:#eef2e9;border-left:1px solid var(--line)}.panel-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:20px}.panel-heading h2{font-size:14px;margin:0;font-weight:650}.link{border:0;background:none;padding:0;color:#68826c;text-decoration:underline;text-underline-offset:4px;font-size:11px}.upload{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:center;border:1px dashed #abbca4;min-height:118px;border-radius:9px;background:#f5f7ee;cursor:pointer}.upload:hover,.upload.drag{background:#e9f0df}.upload input{position:absolute;width:100%;height:100%;opacity:0;cursor:pointer}.upload:focus-within{outline:2px solid var(--green);outline-offset:3px}.upload>span{font-size:25px;color:#7b9272;line-height:1.2}.upload strong{font-size:12px;font-weight:600;margin:4px 0}.upload small{font-size:10px;color:#899682}.settings{display:grid;grid-template-columns:1.2fr 1fr;gap:12px;margin:18px 0}.settings label>span,.text-label{display:block;font-size:10px;font-weight:650;margin-bottom:6px;color:#6d7a68}select{width:100%;padding:9px 7px;font-size:11px;background:#fffdf8;border:1px solid #d8dfd1;border-radius:6px;color:var(--ink)}textarea{width:100%;font:11px/1.8 ui-monospace,SFMono-Regular,Consolas,monospace;resize:vertical;background:#fffdf8;border:1px solid #d8dfd1;border-radius:8px;padding:12px;color:var(--ink);min-height:170px}.input-bottom{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:14px}.input-bottom>span{font-size:10px;color:#84927b;max-width:230px;overflow-wrap:anywhere}.primary,.secondary{border-radius:7px;padding:11px 17px;font-size:12px;font-weight:600;border:1px solid var(--green)}.primary{background:var(--green);color:#fffdf2}.primary span,.secondary span{margin-left:8px}.secondary{background:transparent;color:var(--green)}.status-tag{color:#8c9d80;border:1px solid #cad5bf;border-radius:20px;font-size:8px;letter-spacing:1px;padding:4px 7px;white-space:nowrap}.metrics{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;border-bottom:1px solid #d8dfd0;padding:0 0 15px;margin-bottom:16px}.metrics strong{font-size:23px;line-height:1.3;font-weight:550;display:block;letter-spacing:-.5px}.metrics span{font-size:10px;color:#89967e}.preview-wrap{border:1px solid #d8dfd0;background:#fcfdf8;border-radius:7px;overflow:auto;min-height:160px;max-height:255px}.empty{display:grid;text-align:center;place-content:center;padding:27px 10px;color:#96a38b}.empty>span{font-size:26px}.empty p{margin:6px 0 0;font-size:12px}.empty small{font-size:10px}table{border-collapse:collapse;font:11px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;width:100%;white-space:pre-wrap}th,td{padding:9px 10px;text-align:left;border-right:1px solid #e0e6d8;border-bottom:1px solid #e0e6d8;max-width:200px;overflow-wrap:anywhere;min-width:80px}th{font-weight:600;background:#e8eddf;position:sticky;top:0}td{color:#698065}.preview-note{font-size:9px;color:#8b9a7e;margin:6px 0 12px}.export-options{padding-top:12px;border-top:1px solid #d8dfd0}.check{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:600}.check input{accent-color:var(--green);width:14px;height:14px;margin:0}.export-options p{font-size:10px;color:#849177;margin:5px 0 12px}.export-sep{display:flex;align-items:center;gap:14px;font-size:10px}.export-sep select{width:auto;flex:1;max-width:150px;padding:6px}.export-buttons{display:flex;gap:9px;margin-top:17px}.export-buttons button{flex:1;padding:11px 8px}.last-row{display:flex;justify-content:space-between;margin-top:13px}#error{font-size:12px;color:#a0492a;white-space:pre-line}#warnings{font-size:11px;color:#8b633b;white-space:pre-line;margin:10px 0}#action-status{font-size:11px;min-height:16px;color:#5f805c;margin:8px 0 0}.guide{padding:65px 0 35px;border-bottom:1px solid var(--line)}.guide h2{font-size:31px;font-weight:550;letter-spacing:-1px;max-width:550px;line-height:1.25}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:25px;margin-top:28px}.cards article{background:#eeeee2;border-radius:9px;padding:21px}.cards article>span{font:11px monospace;color:#a78b5c}.cards h3{font-size:14px;font-weight:650;margin:13px 0 8px}.cards p,.faq p{font-size:12px;color:#7b8674;line-height:1.85;margin-bottom:0}.faq{max-width:770px;padding:25px 0 60px}.faq h2{font-weight:550;font-size:25px}.faq details{border-bottom:1px solid var(--line);padding:16px 0}.faq summary{font-size:13px;font-weight:550;cursor:pointer}#sponsor-slot{margin-top:24px}#site-footer{max-width:1180px;margin:auto;padding:0 30px 24px}button:hover:not(:disabled){filter:brightness(.94)}@media(max-width:760px){header{padding:20px}.brand{font-size:21px}.brand-tag{display:none}main{padding:0 20px}.hero{grid-template-columns:1fr;padding:36px 0 30px}.mini-table{display:none}h1{font-size:49px;letter-spacing:-2px}.tool{grid-template-columns:1fr}.input-panel,.result-panel{padding:20px}.result-panel{border-left:0;border-top:1px solid var(--line)}nav>a{display:none}.cards{grid-template-columns:1fr;gap:12px}.guide{padding-top:40px}.guide h2{font-size:26px}.input-bottom{align-items:flex-start}.input-bottom>span{max-width:145px}.input-bottom button{white-space:nowrap}.settings{grid-template-columns:1fr 1fr;gap:8px}#site-footer{padding:0 20px 20px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+[hidden]{display:none!important}
+
+.hero[hidden],.lesson[hidden]{display:none}
+.lesson{display:flex;justify-content:space-between;gap:24px;align-items:center;padding:32px 0}
+
+.lesson p{margin:8px 0 4px;max-width:66ch}
+.lesson a{color:var(--green);font-weight:650;text-underline-offset:3px}
+.lesson a.lesson-jump{display:inline-block;white-space:nowrap;background:var(--green);color:white;padding:10px 18px;border-radius:8px;text-decoration:none}
+#results{scroll-margin-top:10px}
+@media(max-width:720px){.lesson{display:block;padding:20px 0}.lesson a.lesson-jump{display:block;width:fit-content;margin-top:12px}}
+
+/* Workbook preview and cell-level checks */
+.hero{grid-template-columns:minmax(0,1.2fr) minmax(320px,1fr);gap:50px;padding:38px 0}
+.hero h1{font-size:clamp(38px,4.6vw,62px);line-height:1.06;letter-spacing:-.045em;margin-bottom:14px}
+.hero .eyebrow{color:#79552e;margin-bottom:12px;font-size:12px}
+.hero .intro{color:#465c4c;margin-bottom:12px}
+.badges span{font-size:12px;color:#466554}
+#language{display:inline-block;padding:6px 14px;border:1px solid #a7b6ae;border-radius:24px;font-size:.82rem}
+.id-proof{background:#fffdf8;padding:18px 22px;border:1px solid #bdcabb;border-radius:12px;box-shadow:6px 7px 0 #e6e6d7;line-height:1.45}
+.id-proof>div{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;padding:9px 0;border-bottom:1px solid #e6e7da}
+.id-proof>div>span{color:#41584b;font-size:13px}
+.id-proof code{font:600 clamp(.89rem,1.27vw,1.12rem)/1.5 ui-monospace,monospace;letter-spacing:.035em}
+.id-proof mark,.id-proof b{padding:3px 0;border-radius:3px}
+.id-proof mark{color:#963e1f;background:#ffe3cc}
+.id-proof b{color:#165540;background:#cdeedb}
+.id-proof small{display:block;color:#606d63;margin:10px 0 5px}
+#try-id{font-size:14px;font-weight:650}
+#xlsx{width:100%;margin-top:10px;font-size:15px;padding:13px}
+#xlsx:disabled{opacity:1;background:#dde4dc;color:#526359;border-color:#cfdacb}
+#xlsx+p,.export-options p,.preview-note,.input-bottom>span,.settings label>span,.text-label,.metrics span,.upload small{font-size:12px;color:#536351}
+.export-options summary{cursor:pointer;font-size:13px;font-weight:600}
+.export-options summary+label{margin-top:10px}
+#results:focus{outline:0}
+#results:focus-visible{outline:2px solid var(--green);outline-offset:-3px}
+.link,.status-tag,.empty small{color:#315b47}
+.link,.upload strong,.primary,.secondary,.check,.export-sep,select{font-size:13px}
+textarea{font-size:13px;min-height:150px}
+td{color:#345041;max-width:280px}
+#preview .fragile{background:#fff0d0;color:#613e12}
+#action-status,#warnings,.cards p,.faq p,.faq summary{font-size:14px;color:#465747;overflow-wrap:anywhere}
+#action-status,#warnings{font-size:13px;color:#815226}
+#audit{background:#fff7e8;border-left:3px solid #b06a28;padding:10px 14px;color:#61431f}
+#audit h3{font-size:14px;margin:0}
+#risk-list{font-size:12px;padding:0;margin:0;list-style:none;max-height:175px;overflow:auto}
+#risk-list li{margin-top:6px}
+#risk-list code{display:inline-block;margin-left:9px;overflow-wrap:anywhere}
+.guide-extra a{color:#205746;text-underline-offset:4px;font-weight:600}
+.lesson h2{font-size:clamp(1.5rem,3.7vw,2.25rem);line-height:1.25;margin:0}
+@media(max-width:920px){.hero{gap:26px}.panel-heading{flex-wrap:wrap;gap:6px}.settings{grid-template-columns:repeat(2,minmax(0,1fr))}.metrics strong{font-size:18px}}
+@media(max-width:760px){
+ .hero{display:block;padding:22px 0}
+ .hero h1{font-size:clamp(32px,7.5vw,42px)}
+ .id-proof{margin-top:16px;padding:10px 14px}
+ .id-proof>div{padding:5px 0}
+ .id-proof code{font-size:13px}
+ .id-proof>div>span{font-size:12px}
+ .id-proof small{margin:8px 0 3px}
+ .result-panel,.input-panel{padding:17px}
+ .metrics strong{font-size:16px}
+ .metrics{gap:4px;grid-template-columns:1fr .9fr 1.1fr}
+ .input-bottom{flex-wrap:wrap;align-items:center}
+ .input-bottom>span{font-size:11px}
+ .input-bottom button{padding:10px}
+ textarea{font-size:16px}
+ #results{scroll-margin-top:5px}
+}
+
+.tool-extras{margin:24px auto 28px;font:400 14px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;color:#39474a;max-width:880px}
+.tool-extras .tool-save,.tool-offline{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.tool-extras .tool-save{border-block:1px solid #dde1df;padding:18px 0}
+.tool-extras .tool-save div{flex:1 1 280px}
+.tool-extras .tool-save strong{font-weight:650;font-size:17px;color:#263738}
+.tool-extras .tool-save p,.tool-extras details.tool-support p{color:#4b5a5d;font-size:14px;line-height:1.65;margin:3px 0 0}
+.tool-extras .tool-save a,.tool-offline a{font-weight:650;color:#006779;text-decoration:underline;text-underline-offset:4px}
+.tool-extras .tool-support{padding:12px 0;margin:0;border:0;background:transparent}
+.tool-extras .tool-support summary{font-size:14px;line-height:1.6;font-weight:550;cursor:pointer;width:fit-content;color:#425458}
+.tool-extras details.tool-support p{max-width:72ch;margin-top:8px}
+.tool-extras form[data-support]{display:flex;gap:9px;flex-wrap:wrap;margin:13px 0;padding:0;border:0;background:none}
+.tool-extras form[data-support] button{background:#fff;color:#244257;border:1px solid #aebdc4;border-radius:7px;font-size:14px;font-weight:600;line-height:1.5;cursor:pointer;padding:10px 14px;min-height:44px}
+.tool-extras form[data-support] button:hover{border-color:#244257;background:#eaf6f7}
+.tool-offline{font-size:14px;margin-top:18px;color:#44575c}
+@media print{.tool-extras,.tool-offline{display:none!important}}
+
+.tool-extras{padding:0 24px}.tool-offline{max-width:928px;margin:20px auto;padding:0 24px;font:14px/1.6 system-ui}
+</style>
+</head>
+<body data-edition="zh">
+<header><a href="#" class="brand"><span class="mark">▦</span>TableRescue<span class="brand-tag">CSV FIRST AID</span></a><nav><a href="#guide" data-i18n="guideNav">使用指南</a><a id="language" href="#" hreflang="en">English</a></nav></header>
+<main>
+<section class="hero" id="hero">
+<div>
+<p class="eyebrow" data-i18n="eyebrow">CSV 转 EXCEL</p>
+<h1 data-i18n="headline">转成 Excel，<br><em>保留每一位编号。</em></h1>
+<p class="intro" data-i18n="intro">先在原始 CSV 里找出容易被改写的编号，再把整张表按文本导出为 XLSX。无需上传文件。</p>
+<div class="badges"><span data-i18n="local">文件在你的设备上处理</span><span data-i18n="free">免费 · 无需登录</span></div></div>
+<div class="id-proof">
+<div><span data-i18n="exampleName">运单号</span><code>123456789012345678</code></div>
+<div><span data-i18n="atRisk">按数值读入时</span><code>123456789012345<mark>000</mark></code></div>
+<div><span data-i18n="kept">XLSX 文本</span><code>123456789012345<b>678</b></code></div><small data-i18n="sampleHint">模拟 Excel 的 15 位数值精度限制</small>
+<button class="link" id="try-id" data-i18n="example">试试 18 位编号</button></div></section>
+
+<section class="lesson" hidden id="lesson">
+
+<div>
+<h2 id="lesson-heading"></h2>
+<p id="lesson-goal"></p><a id="lesson-link"></a></div>
+<a class="lesson-jump" href="#results" id="lesson-jump"></a>
+</section>
+
+<section class="tool" id="converter">
+<div class="input-panel">
+<div class="panel-heading">
+<h2 data-i18n="inputTitle">01 / 打开 CSV</h2>
+<button class="link" id="demo" data-i18n="demo">试用示例</button></div>
+<label class="upload" id="drop"><input type="file" id="file" accept=".csv,.tsv,.txt,text/csv,text/plain"><span>↥</span><strong data-i18n="drop">拖入 CSV、TSV 或文本文件</strong><small data-i18n="limit">或点击选择 · 最大 5 MB</small></label>
+<div class="settings">
+<label><span data-i18n="encoding">文件编码</span><select id="encoding"><option value="auto" data-i18n="autoEncoding">自动识别</option><option value="utf-8">UTF-8</option><option value="gb18030">GB18030 / GBK</option><option value="utf-16le">UTF-16 LE</option><option value="utf-16be">UTF-16 BE</option><option value="windows-1252">Windows-1252</option></select></label>
+<label><span data-i18n="delimiter">输入分隔符</span><select id="delimiter"><option value="auto" data-i18n="auto">自动</option><option value="," data-i18n="comma">逗号</option><option value=";" data-i18n="semicolon">分号</option><option value="tab" data-i18n="tab">制表符</option><option value="|" data-i18n="pipe">竖线</option></select></label></div>
+<label for="input" class="text-label" data-i18n="pasteLabel">也可以粘贴并编辑 CSV</label><textarea id="input" rows="7" autocomplete="off" spellcheck="false" placeholder="name,id,note&#10;Lin,001284,&quot;hello, world&quot;"></textarea>
+<div class="input-bottom"><span id="file-info" data-i18n="inputHint">第一行会被视为列名。</span>
+<button id="analyze" class="primary" data-i18n="analyze">读取表格 <span>→</span></button></div>
+<p id="error" role="alert"></p></div>
+
+<div class="result-panel" id="results" tabindex="-1">
+<div class="panel-heading">
+<h2 data-i18n="resultTitle">02 / 检查与导出</h2><span class="status-tag" id="status" data-i18n="waiting">等待数据</span></div>
+<div class="metrics">
+<div><strong id="row-count">—</strong><span data-i18n="rows">数据行</span></div>
+<div><strong id="col-count">—</strong><span data-i18n="columns">列</span></div>
+<div><strong id="sep">—</strong><span data-i18n="separator">分隔符</span></div></div>
+<div class="preview-wrap" id="preview-wrap">
+<div class="empty" id="empty"><span>▦</span>
+<p data-i18n="empty">哪些编号可能被 Excel 改写？</p><small data-i18n="emptyHelp">先试试示例，或打开手边的原始 CSV。</small></div><table id="preview" hidden></table></div>
+<p class="preview-note" id="preview-note" data-i18n="previewNote">预览显示前 12 行数据。</p>
+<div id="warnings" role="status" aria-live="polite"></div>
+<section id="audit" hidden>
+<h3 data-i18n="auditTitle">核对原文</h3><ul id="risk-list"></ul></section>
+
+<button class="primary" id="xlsx" data-i18n="xlsx" disabled>下载 Excel (.xlsx) ↓</button>
+<p data-i18n="xlsxHelp">所有单元格均以文本保存，包括金额、日期和公式。需要求和时，只把相应的金额列转为数值。</p>
+<details class="export-options"><summary data-i18n="options">CSV 导出设置</summary>
+<label class="check"><input id="safe" type="checkbox" checked><span data-i18n="safe">防范电子表格公式执行</span></label>
+<p data-i18n="safeHelp">只在导出的 CSV 中给可疑值添加单引号。XLSX 和 JSON 保留原始文本。</p>
+<label class="export-sep"><span data-i18n="outSep">CSV 分隔符</span><select id="out-delimiter"><option value="," data-i18n="comma">逗号</option><option value=";" data-i18n="semicolon">分号</option><option value="tab" data-i18n="tab">制表符</option></select></label></details>
+<div class="export-buttons">
+<button id="csv" class="secondary" disabled data-i18n="csv">UTF-8 BOM CSV <span>↓</span></button>
+<button id="json" class="secondary" disabled data-i18n="json">JSON <span>↓</span></button></div>
+<div class="last-row">
+<button id="copy" class="link" disabled data-i18n="copy">复制 JSON</button>
+<button id="clear" class="link" data-i18n="clear">清空数据</button></div>
+<p id="action-status" role="status" aria-live="polite"></p></div></section>
+
+
+
+<section id="guide" class="guide">
+<p class="eyebrow" data-i18n="guideEyebrow">先看源文件</p>
+<h2 data-i18n="guideTitle">订单号末尾变成了 0，还能找回吗？</h2>
+<div class="cards">
+<article><span>01</span>
+<h3 data-i18n="g1">原始 CSV 里位数齐全</h3>
+<p data-i18n="g1p">直接在这里读取原始文件，或用文本编辑器打开。如果还能看到 001284 或完整的 18 位编号，下载全列为文本的 XLSX，再与原文逐位核对。</p></article>
+<article><span>02</span>
+<h3 data-i18n="g2">原文里已经是 1.23E+17</h3>
+<p data-i18n="g2p">科学计数法本身可以是正确的数值表示。如果这一列存的是编号，先核对源系统。已经舍去的末尾数字无法靠格式转换找回。</p></article>
+<article><span>03</span>
+<h3 data-i18n="g3">所有数据挤在一列</h3>
+<p data-i18n="g3p">检查分隔符。如果原文用分号分列，请选择分号。首行是 sep=; 时可以自动识别。中文显示异常时，先切换到正确的文件编码再导出。</p></article></div></section>
+
+<p class="guide-extra"><a id="guide-link" href="https://lynnlee1229.github.io/zh/post/excel-csv-long-ids/" data-i18n="guideLink">用三个订单号逐步排查 →</a></p>
+
+<section class="faq">
+<h2 data-i18n="faq">导出前，了解这些</h2>
+<details open><summary data-i18n="q1">文件会被上传吗？</summary>
+<p data-i18n="a1">不会。文件解码、CSV 解析与导出都在浏览器中进行。关闭或清空页面，即可从本工具的内存中移除已加载数据。</p></details>
+<details><summary data-i18n="q2">为什么带 BOM 的 CSV 还会丢前导零？</summary>
+<p data-i18n="a2">BOM 有助于识别 UTF-8 编码。CSV 不保存列类型，表格软件仍可能把 00042 当作数字。这里导出的 XLSX 会把它存成文本。也可以在 Excel 的“数据”中从文本或 CSV 导入，再将编号列设为文本。</p></details>
+<details><summary data-i18n="q3">JSON 如何处理重复列名和空值？</summary>
+<p data-i18n="a3">第一行作为属性名。空列名会生成 column_1、column_2 等名称，重复名称会添加数字后缀。缺失单元格变为空字符串，多余列会生成新列名。</p></details>
+<details><summary data-i18n="q4">一次可以处理多少数据？</summary>
+<p data-i18n="a4">文件最大 5 MB，含表头最多 5 万行、500 列。这里的 XLSX 导出上限为 25 万个输入单元格，每格不超过 32,767 个 UTF-16 单元和 253 个换行符。超限时请先拆分数据。</p></details></section></main>
+<div class="tool-offline">离线版 · 无统计，外部链接需联网
+<a href="https://lynnlee1229.github.io/zh/offline-tools/">Lynn Lee ↗</a></div>
+<aside class="tool-extras" aria-label="使用与支持">
+  
+  
+  
+  <details class="tool-support">
+    <summary>这个工具帮到你了？自愿支持一次</summary>
+    <p>所有功能免费。自愿为本次工具使用付费，无订阅、无额外权益。选择美元金额后会在新窗口打开 PayPal，付款前请核对工具名称和金额。</p>
+    <form data-support method="post" action="https://www.paypal.com/cgi-bin/webscr" target="_blank" rel="noopener noreferrer">
+      <input type="hidden" name="cmd" value="_xclick">
+      <input type="hidden" name="business" value="BPW6TGLTG6J9A">
+      <input type="hidden" name="item_name" value="TableRescue - optional payment for tool use">
+      <input type="hidden" name="currency_code" value="USD">
+      <input type="hidden" name="no_shipping" value="1">
+      <input type="hidden" name="no_note" value="1">
+      <button type="submit" name="amount" value="1.00">PayPal · US&#36;1 ↗</button><button type="submit" name="amount" value="3.00">PayPal · US&#36;3 ↗</button><button type="submit" name="amount" value="5.00">PayPal · US&#36;5 ↗</button>
+    </form>
+    <p>需要联网。PayPal 会处理付款，网站不接收银行卡信息。若页面异常，直接关闭即可。已付款的问题请通过 PayPal 交易详情联系卖家。</p>
+  </details>
+  
+</aside>
+
+<script>(()=>{var q=/^sep=([,;|\t])(?:\r\n|\r|\n)/i;function X(e,n=","){if(![",",";","	","|"].includes(n))throw new Error("Unsupported delimiter.");let l=e.replace(/^\uFEFF/,"").replace(q,"");if(!l)return[];let i=[],r=[],a="",o=!1,s=!1,u=!0,p=!1;function g(){if(r.push(a),a="",s=!1,u=!0,r.length>500)throw new Error("More than 500 columns.")}function d(){if(g(),i.push(r),r=[],p=!0,i.length>5e4)throw new Error("More than 50,000 rows.")}for(let h=0;h<l.length;h++){let m=l[h];if(o){m==='"'?l[h+1]==='"'?(a+='"',h++):(o=!1,s=!0):a+=m,p=!1;continue}if(s&&m!==n&&m!=="\r"&&m!==`
+`)throw new Error(`Unexpected character after closing quote at position ${h+1}.`);if(m==='"'){if(!u)throw new Error(`Unexpected quote at position ${h+1}.`);o=!0,u=!1,p=!1}else m===n?(g(),p=!1):m==="\r"||m===`
+`?(d(),m==="\r"&&l[h+1]===`
+`&&h++):(a+=m,u=!1,p=!1)}if(o)throw new Error("Unclosed quoted field.");return p||d(),i}function j(e){let n=q.exec(e.replace(/^\uFEFF/,""));if(n)return n[1];let l=",",i=-1/0;for(let r of[",","	",";","|"])try{let a=X(e,r).slice(0,40);if(!a.length)continue;let o=a.map(d=>d.length),s=new Map;o.forEach(d=>s.set(d,(s.get(d)||0)+1));let[u,p]=[...s].sort((d,h)=>h[1]-d[1]||h[0]-d[0])[0],g=u>1?p/a.length*100+Math.min(u,30):0;g>i&&(l=r,i=g)}catch{}return l}function H(e){return/^[\s\u0000-\u001f]*[=+\-@]/.test(e)||/^[\t\r\n]/.test(e)}function P(e,{delimiter:n=",",bom:l=!0,formulaSafe:i=!0}={}){let r=a=>{let o=String(a??"");return i&&H(o)&&(o="'"+o),/["\r\n]/.test(o)||o.includes(n)?'"'+o.replaceAll('"','""')+'"':o};return(l?"\uFEFF":"")+e.map(a=>a.map(r).join(n)).join(`\r
+`)+(e.length?`\r
+`:"")}function $(e){if(!e.length)return[];let n=e.reduce((r,a)=>Math.max(r,a.length),0),l=new Set,i=Array.from({length:n},(r,a)=>{let o=e[0][a]||`column_${a+1}`,s=o,u=2;for(;l.has(s);)s=`${o}_${u++}`;return l.add(s),s});return e.slice(1).map(r=>Object.fromEntries(i.map((a,o)=>[a,r[o]??""])))}function K(e){let n=0,l=0,i=0,r=0;for(let a of e){n=Math.max(n,a.length),a.length!==e[0].length&&l++;for(let o of a)H(o)&&i++,(/^\d{16,}$/.test(o)||/^0\d+$/.test(o))&&r++}return{rows:Math.max(0,e.length-1),columns:n,uneven:l,formulas:i,longNumbers:r}}function W(e){let n=new Map;for(let l=1;l<e.length;l++)for(let i=0;i<e[l].length;i++){let r=e[l][i],a=r.trim(),o=/^[+-]?(?:\d+\.?\d*|\.\d+)[Ee][+-]?\d+$/.test(a)?"exponent":/^0\d+$/.test(a)?"zero":/^\d{13,}000$/.test(a)?"tail":/^\d{16,}$/.test(a)?"long":/^\d{1,2}[-/]\d{1,2}(?:[-/]\d{2,4})?$/.test(a)?"date":null;if(!o)continue;let s=n.get(o)??{kind:o,count:0,examples:[]};s.count++,s.examples.length<3&&s.examples.push({row:l+1,column:i+1,raw:r}),n.set(o,s)}return[...n.values()]}var G='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>',B="http://schemas.openxmlformats.org/spreadsheetml/2006/main",V="http://schemas.openxmlformats.org/officeDocument/2006/relationships",A="http://schemas.openxmlformats.org/package/2006",R="application/vnd.openxmlformats-officedocument.spreadsheetml.",O=new TextEncoder,ae={"[Content_Types].xml":`<Types xmlns="${A}/content-types">
+    <Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>
+    <Default Extension="xml" ContentType="application/xml"/>
+    <Override PartName="/xl/workbook.xml" ContentType="${R}sheet.main+xml"/>
+    <Override PartName="/xl/styles.xml" ContentType="${R}styles+xml"/>
+    <Override PartName="/xl/worksheets/sheet1.xml" ContentType="${R}worksheet+xml"/>
+  </Types>`,"_rels/.rels":`<Relationships xmlns="${A}/relationships">
+    <Relationship Id="rId1" Type="${V}/officeDocument" Target="xl/workbook.xml"/>
+  </Relationships>`,"xl/workbook.xml":`<workbook xmlns="${B}" xmlns:r="${V}">
+    <sheets><sheet name="Data" sheetId="1" r:id="rId1"/></sheets>
+  </workbook>`,"xl/_rels/workbook.xml.rels":`<Relationships xmlns="${A}/relationships">
+    <Relationship Id="rId1" Type="${V}/worksheet" Target="worksheets/sheet1.xml"/>
+    <Relationship Id="rId2" Type="${V}/styles" Target="styles.xml"/>
+  </Relationships>`,"xl/styles.xml":`<styleSheet xmlns="${B}">
+    <fonts count="2">
+      <font><sz val="11"/><name val="Calibri"/></font>
+      <font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font>
+    </fonts>
+    <fills count="3">
+      <fill><patternFill patternType="none"/></fill>
+      <fill><patternFill patternType="gray125"/></fill>
+      <fill><patternFill patternType="solid"><fgColor rgb="FF246252"/><bgColor indexed="64"/></patternFill></fill>
+    </fills>
+    <borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders>
+    <cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>
+    <cellXfs count="3">
+      <xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>
+      <xf numFmtId="49" fontId="1" fillId="2" borderId="0" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyAlignment="1"><alignment vertical="center" wrapText="1"/></xf>
+      <xf numFmtId="49" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1" applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf>
+    </cellXfs>
+    <cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles>
+  </styleSheet>`};function w(e,n=1,l=1){throw Object.assign(new Error(e),{code:e,row:n,column:l})}function se(e){(!Array.isArray(e)||!e.length)&&w("invalid_input"),e.length>5e4&&w("too_many_rows",50001);let n=0,l=0,i=[];for(let r=0;r<e.length;r++){let a=e[r];Array.isArray(a)||w("invalid_input",r+1),a.length>500&&w("too_many_columns",r+1,501),n+a.length>25e4&&w("too_many_cells",r+1,250001-n),n+=a.length;for(let o=0;o<a.length;o++){let s=a[o];typeof s!="string"&&w("invalid_input",r+1,o+1),s.length>32767&&w("cell_too_long",r+1,o+1),l+=s.length,l>5*1024*1024&&w("too_much_text",r+1,o+1),/[\u0000-\u0008\u000B\u000C\u000E-\u001F\uD800-\uDFFF\uFFFE\uFFFF]/u.test(s)&&w("invalid_character",r+1,o+1);let u=0,p=0,g=0;for(let d of s)d===`
+`&&++g>253&&w("too_many_lines",r+1,o+1),d===`
+`||d==="\r"?u=0:u+=d==="	"?4:d.charCodeAt(0)>=11904?2:1,p=Math.max(u,p);i[o]=Math.min(52,Math.max(i[o]||12,p+3))}}return n||w("invalid_input"),i}function ie(e){let n="";for(;e>0;)e--,n=String.fromCharCode(65+e%26)+n,e=Math.floor(e/26);return n}function ce(e){return e.replace(/_(?=x[0-9a-fA-F]{4}_)/g,"_x005F_").replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll("\r","&#13;")}function de(e,n){let l=n.map((a,o)=>ie(o+1)),i=[],r=G+`<worksheet xmlns="${B}">
+    <dimension ref="A1:${l[l.length-1]}${e.length}"/>
+    <sheetViews><sheetView workbookViewId="0">
+      <pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/>
+      <selection pane="bottomLeft" activeCell="A2" sqref="A2"/>
+    </sheetView></sheetViews>
+    <cols>`;return n.forEach((a,o)=>{r+=`<col min="${o+1}" max="${o+1}" width="${a}" customWidth="1"/>`}),r+="</cols><sheetData>",e.forEach((a,o)=>{r+=`<row r="${o+1}">`,a.forEach((s,u)=>{r+=`<c r="${l[u]}${o+1}" s="${o?2:1}" t="inlineStr"><is><t xml:space="preserve">${ce(s)}</t></is></c>`,r.length>=65536&&(i.push(O.encode(r)),r="")}),r+="</row>"}),i.push(O.encode(r+"</sheetData></worksheet>")),i}var ue=Uint32Array.from({length:256},(e,n)=>{for(let l=0;l<8;l++)n=n>>>1^(n&1?3988292384:0);return n});function fe(e){let n=0,l=0,i=e.map(([d,h])=>{let m=O.encode(d),le=n,N=0,I=4294967295;for(let L of h){N+=L.length;for(let D=0;D<L.length;D++)I=I>>>8^ue[(I^L[D])&255]}return n+=30+m.length+N,l+=46+m.length,{name:m,chunks:h,offset:le,size:N,checksum:~I}}),r=new Uint8Array(n+l+22),a=new DataView(r.buffer),o=0;function s(d){a.setUint16(o,d,!0),o+=2}function u(d){a.setUint32(o,d,!0),o+=4}function p(d){r.set(d,o),o+=d.length}function g({name:d,size:h,checksum:m}){s(20),s(0),s(0),s(0),s(33),u(m),u(h),u(h),s(d.length),s(0)}for(let d of i)u(67324752),g(d),p(d.name),d.chunks.forEach(p);for(let d of i)u(33639248),s(20),g(d),s(0),s(0),s(0),u(0),u(d.offset),p(d.name);return u(101010256),s(0),s(0),s(i.length),s(i.length),u(l),u(n),s(0),r}function Z(e){let n=se(e),l=Object.entries(ae).map(([i,r])=>[i,[O.encode(G+r)]]);return l.push(["xl/worksheets/sheet1.xml",de(e,n)]),fe(l)}var T={en:{guideNav:"Field guide",eyebrow:"ORDER IDS \xB7 ZIP CODES \xB7 SKUS",headline:"CSV to Excel.<br><em>Keep every digit.</em>",intro:"Preview the original CSV, spot fragile IDs and download an Excel workbook with every cell stored as text. No upload.",local:"Processed on your device",free:"Free \xB7 No sign-in",inputTitle:"01 / Open your CSV",demo:"Try sample",drop:"Drop a CSV, TSV, or text file",limit:"or browse \xB7 up to 5 MB",encoding:"File encoding",delimiter:"Input separator",pasteLabel:"Or paste and edit your CSV",inputHint:"First row is treated as column headers.",analyze:"Read table <span>\u2192</span>",resultTitle:"02 / Check & export",waiting:"WAITING FOR DATA",rows:"data rows",columns:"columns",separator:"separator",empty:"Will Excel change your IDs?",emptyHelp:"Try a sample or open the original CSV.",previewNote:"Preview shows the first 12 data rows.",safe:"Guard against spreadsheet formulas",safeHelp:"Apostrophes are added only to risky cells in CSV. XLSX and JSON keep the original text.",outSep:"CSV separator",csv:"UTF-8 BOM CSV <span>\u2193</span>",json:"JSON <span>\u2193</span>",copy:"Copy JSON",clear:"Clear data",guideEyebrow:"BEFORE YOU OPEN THE FILE",guideTitle:"Can you still recover the original ID?",g1:"The digits are in the CSV",g1p:"Load the original file or open it in a text editor. If you can still see 001284 or all 18 digits, download the text-only XLSX and compare the cell with the source.",g2:"The CSV already says 1.23E+17",g2p:"The exponent may be intentional. If this was an identifier, check with the source system. Expanding a rounded value cannot recover missing digits.",g3:"The file opens in one column",g3p:"Check the separator. For a semicolon file, choose Semicolon or leave Auto on for a sep=; declaration. If names look garbled, check the source encoding before exporting.",faq:"Before you export",q1:"Are the files uploaded?",a1:"No. File decoding, CSV parsing, and export happen in your browser. Close or clear the page to remove the loaded data from this tool's memory.",q2:"Why use XLSX instead of a UTF-8 CSV?",a2:"The BOM helps identify UTF-8. CSV has no column types, so a spreadsheet may still treat 00042 as a number. The workbook stores it as text. In Excel you can also import the original CSV via Data \u2192 From Text/CSV and set the ID column to Text.",q3:"How are JSON headers and empty cells handled?",a3:"The first row supplies property names. Blank headers become column_1, column_2, and so on; duplicate names receive a numeric suffix. Missing cells become empty strings, and extra columns receive generated names.",q4:"How large can my file be?",a4:"Up to 5 MB, 50,000 rows including the header and 500 columns. XLSX allows up to 250,000 input cells here. Each cell can contain up to 32,767 UTF-16 units and 253 line breaks. If a limit is reached, split the data and retry.",title:"CSV to Excel (XLSX) \u2014 Keep Leading Zeros & Long IDs | TableRescue",description:"Check which CSV cells Excel could change. Save IDs, ZIP codes and dates as text in an XLSX file. Supports semicolons, UTF-8 and GB18030. Works in your browser.",example:"Try an 18-digit ID",exampleName:"Tracking number",kept:"Text in XLSX",atRisk:"As a number in Excel",sampleHint:"Illustration of a 15-digit precision limit",xlsx:"Download Excel (.xlsx) \u2193",xlsxHelp:"Every cell is text, including amounts, dates and formulas. Convert only columns you want to calculate with later.",options:"CSV export settings",guideLink:"Test three order IDs step by step \u2192",auditTitle:"Check the original values",auto:"Auto",autoEncoding:"Auto",comma:"Comma",semicolon:"Semicolon",tab:"Tab",pipe:"Pipe"},zh:{guideNav:"\u4F7F\u7528\u6307\u5357",eyebrow:"CSV \u8F6C EXCEL",headline:"\u8F6C\u6210 Excel\uFF0C<br><em>\u4FDD\u7559\u6BCF\u4E00\u4F4D\u7F16\u53F7\u3002</em>",intro:"\u5148\u5728\u539F\u59CB CSV \u91CC\u627E\u51FA\u5BB9\u6613\u88AB\u6539\u5199\u7684\u7F16\u53F7\uFF0C\u518D\u628A\u6574\u5F20\u8868\u6309\u6587\u672C\u5BFC\u51FA\u4E3A XLSX\u3002\u65E0\u9700\u4E0A\u4F20\u6587\u4EF6\u3002",local:"\u6587\u4EF6\u5728\u4F60\u7684\u8BBE\u5907\u4E0A\u5904\u7406",free:"\u514D\u8D39 \xB7 \u65E0\u9700\u767B\u5F55",inputTitle:"01 / \u6253\u5F00 CSV",demo:"\u8BD5\u7528\u793A\u4F8B",drop:"\u62D6\u5165 CSV\u3001TSV \u6216\u6587\u672C\u6587\u4EF6",limit:"\u6216\u70B9\u51FB\u9009\u62E9 \xB7 \u6700\u5927 5 MB",encoding:"\u6587\u4EF6\u7F16\u7801",delimiter:"\u8F93\u5165\u5206\u9694\u7B26",pasteLabel:"\u4E5F\u53EF\u4EE5\u7C98\u8D34\u5E76\u7F16\u8F91 CSV",inputHint:"\u7B2C\u4E00\u884C\u4F1A\u88AB\u89C6\u4E3A\u5217\u540D\u3002",analyze:"\u8BFB\u53D6\u8868\u683C <span>\u2192</span>",resultTitle:"02 / \u68C0\u67E5\u4E0E\u5BFC\u51FA",waiting:"\u7B49\u5F85\u6570\u636E",rows:"\u6570\u636E\u884C",columns:"\u5217",separator:"\u5206\u9694\u7B26",empty:"\u54EA\u4E9B\u7F16\u53F7\u53EF\u80FD\u88AB Excel \u6539\u5199\uFF1F",emptyHelp:"\u5148\u8BD5\u8BD5\u793A\u4F8B\uFF0C\u6216\u6253\u5F00\u624B\u8FB9\u7684\u539F\u59CB CSV\u3002",previewNote:"\u9884\u89C8\u663E\u793A\u524D 12 \u884C\u6570\u636E\u3002",safe:"\u9632\u8303\u7535\u5B50\u8868\u683C\u516C\u5F0F\u6267\u884C",safeHelp:"\u53EA\u5728\u5BFC\u51FA\u7684 CSV \u4E2D\u7ED9\u53EF\u7591\u503C\u6DFB\u52A0\u5355\u5F15\u53F7\u3002XLSX \u548C JSON \u4FDD\u7559\u539F\u59CB\u6587\u672C\u3002",outSep:"CSV \u5206\u9694\u7B26",csv:"UTF-8 BOM CSV <span>\u2193</span>",json:"JSON <span>\u2193</span>",copy:"\u590D\u5236 JSON",clear:"\u6E05\u7A7A\u6570\u636E",guideEyebrow:"\u5148\u770B\u6E90\u6587\u4EF6",guideTitle:"\u8BA2\u5355\u53F7\u672B\u5C3E\u53D8\u6210\u4E86 0\uFF0C\u8FD8\u80FD\u627E\u56DE\u5417\uFF1F",g1:"\u539F\u59CB CSV \u91CC\u4F4D\u6570\u9F50\u5168",g1p:"\u76F4\u63A5\u5728\u8FD9\u91CC\u8BFB\u53D6\u539F\u59CB\u6587\u4EF6\uFF0C\u6216\u7528\u6587\u672C\u7F16\u8F91\u5668\u6253\u5F00\u3002\u5982\u679C\u8FD8\u80FD\u770B\u5230 001284 \u6216\u5B8C\u6574\u7684 18 \u4F4D\u7F16\u53F7\uFF0C\u4E0B\u8F7D\u5168\u5217\u4E3A\u6587\u672C\u7684 XLSX\uFF0C\u518D\u4E0E\u539F\u6587\u9010\u4F4D\u6838\u5BF9\u3002",g2:"\u539F\u6587\u91CC\u5DF2\u7ECF\u662F 1.23E+17",g2p:"\u79D1\u5B66\u8BA1\u6570\u6CD5\u672C\u8EAB\u53EF\u4EE5\u662F\u6B63\u786E\u7684\u6570\u503C\u8868\u793A\u3002\u5982\u679C\u8FD9\u4E00\u5217\u5B58\u7684\u662F\u7F16\u53F7\uFF0C\u5148\u6838\u5BF9\u6E90\u7CFB\u7EDF\u3002\u5DF2\u7ECF\u820D\u53BB\u7684\u672B\u5C3E\u6570\u5B57\u65E0\u6CD5\u9760\u683C\u5F0F\u8F6C\u6362\u627E\u56DE\u3002",g3:"\u6240\u6709\u6570\u636E\u6324\u5728\u4E00\u5217",g3p:"\u68C0\u67E5\u5206\u9694\u7B26\u3002\u5982\u679C\u539F\u6587\u7528\u5206\u53F7\u5206\u5217\uFF0C\u8BF7\u9009\u62E9\u5206\u53F7\u3002\u9996\u884C\u662F sep=; \u65F6\u53EF\u4EE5\u81EA\u52A8\u8BC6\u522B\u3002\u4E2D\u6587\u663E\u793A\u5F02\u5E38\u65F6\uFF0C\u5148\u5207\u6362\u5230\u6B63\u786E\u7684\u6587\u4EF6\u7F16\u7801\u518D\u5BFC\u51FA\u3002",faq:"\u5BFC\u51FA\u524D\uFF0C\u4E86\u89E3\u8FD9\u4E9B",q1:"\u6587\u4EF6\u4F1A\u88AB\u4E0A\u4F20\u5417\uFF1F",a1:"\u4E0D\u4F1A\u3002\u6587\u4EF6\u89E3\u7801\u3001CSV \u89E3\u6790\u4E0E\u5BFC\u51FA\u90FD\u5728\u6D4F\u89C8\u5668\u4E2D\u8FDB\u884C\u3002\u5173\u95ED\u6216\u6E05\u7A7A\u9875\u9762\uFF0C\u5373\u53EF\u4ECE\u672C\u5DE5\u5177\u7684\u5185\u5B58\u4E2D\u79FB\u9664\u5DF2\u52A0\u8F7D\u6570\u636E\u3002",q2:"\u4E3A\u4EC0\u4E48\u5E26 BOM \u7684 CSV \u8FD8\u4F1A\u4E22\u524D\u5BFC\u96F6\uFF1F",a2:"BOM \u6709\u52A9\u4E8E\u8BC6\u522B UTF-8 \u7F16\u7801\u3002CSV \u4E0D\u4FDD\u5B58\u5217\u7C7B\u578B\uFF0C\u8868\u683C\u8F6F\u4EF6\u4ECD\u53EF\u80FD\u628A 00042 \u5F53\u4F5C\u6570\u5B57\u3002\u8FD9\u91CC\u5BFC\u51FA\u7684 XLSX \u4F1A\u628A\u5B83\u5B58\u6210\u6587\u672C\u3002\u4E5F\u53EF\u4EE5\u5728 Excel \u7684\u201C\u6570\u636E\u201D\u4E2D\u4ECE\u6587\u672C\u6216 CSV \u5BFC\u5165\uFF0C\u518D\u5C06\u7F16\u53F7\u5217\u8BBE\u4E3A\u6587\u672C\u3002",q3:"JSON \u5982\u4F55\u5904\u7406\u91CD\u590D\u5217\u540D\u548C\u7A7A\u503C\uFF1F",a3:"\u7B2C\u4E00\u884C\u4F5C\u4E3A\u5C5E\u6027\u540D\u3002\u7A7A\u5217\u540D\u4F1A\u751F\u6210 column_1\u3001column_2 \u7B49\u540D\u79F0\uFF0C\u91CD\u590D\u540D\u79F0\u4F1A\u6DFB\u52A0\u6570\u5B57\u540E\u7F00\u3002\u7F3A\u5931\u5355\u5143\u683C\u53D8\u4E3A\u7A7A\u5B57\u7B26\u4E32\uFF0C\u591A\u4F59\u5217\u4F1A\u751F\u6210\u65B0\u5217\u540D\u3002",q4:"\u4E00\u6B21\u53EF\u4EE5\u5904\u7406\u591A\u5C11\u6570\u636E\uFF1F",a4:"\u6587\u4EF6\u6700\u5927 5 MB\uFF0C\u542B\u8868\u5934\u6700\u591A 5 \u4E07\u884C\u3001500 \u5217\u3002\u8FD9\u91CC\u7684 XLSX \u5BFC\u51FA\u4E0A\u9650\u4E3A 25 \u4E07\u4E2A\u8F93\u5165\u5355\u5143\u683C\uFF0C\u6BCF\u683C\u4E0D\u8D85\u8FC7 32,767 \u4E2A UTF-16 \u5355\u5143\u548C 253 \u4E2A\u6362\u884C\u7B26\u3002\u8D85\u9650\u65F6\u8BF7\u5148\u62C6\u5206\u6570\u636E\u3002",title:"CSV \u8F6C Excel\uFF0C\u4FDD\u7559\u524D\u5BFC\u96F6\u548C 18 \u4F4D\u8BA2\u5355\u53F7 | TableRescue",description:"\u5728\u7EBF\u68C0\u67E5 CSV \u91CC\u7684\u957F\u7F16\u53F7\u3001\u524D\u5BFC\u96F6\u548C\u79D1\u5B66\u8BA1\u6570\u6CD5\uFF0C\u628A\u6240\u6709\u5355\u5143\u683C\u6309\u6587\u672C\u5199\u5165 XLSX\u3002\u652F\u6301\u5206\u53F7\u5206\u9694\u3001UTF-8 \u548C GB18030\uFF0C\u6587\u4EF6\u7559\u5728\u672C\u673A\u3002",example:"\u8BD5\u8BD5 18 \u4F4D\u7F16\u53F7",exampleName:"\u8FD0\u5355\u53F7",kept:"XLSX \u6587\u672C",atRisk:"\u6309\u6570\u503C\u8BFB\u5165\u65F6",sampleHint:"\u6A21\u62DF Excel \u7684 15 \u4F4D\u6570\u503C\u7CBE\u5EA6\u9650\u5236",xlsx:"\u4E0B\u8F7D Excel (.xlsx) \u2193",xlsxHelp:"\u6240\u6709\u5355\u5143\u683C\u5747\u4EE5\u6587\u672C\u4FDD\u5B58\uFF0C\u5305\u62EC\u91D1\u989D\u3001\u65E5\u671F\u548C\u516C\u5F0F\u3002\u9700\u8981\u6C42\u548C\u65F6\uFF0C\u53EA\u628A\u76F8\u5E94\u7684\u91D1\u989D\u5217\u8F6C\u4E3A\u6570\u503C\u3002",options:"CSV \u5BFC\u51FA\u8BBE\u7F6E",guideLink:"\u7528\u4E09\u4E2A\u8BA2\u5355\u53F7\u9010\u6B65\u6392\u67E5 \u2192",auditTitle:"\u6838\u5BF9\u539F\u6587",auto:"\u81EA\u52A8",autoEncoding:"\u81EA\u52A8\u8BC6\u522B",comma:"\u9017\u53F7",semicolon:"\u5206\u53F7",tab:"\u5236\u8868\u7B26",pipe:"\u7AD6\u7EBF"}};var t=e=>document.getElementById(e),U=new URLSearchParams(location.search),b=document.documentElement.lang.startsWith("zh")?"zh":"en",x="",f=[],C=null,S=null,k="",E=0,c=(e,n)=>b==="zh"?n:e,Q=e=>e==="tab"?"	":e,pe=()=>"https://lynnlee1229.github.io/"+c("","zh/")+"post/excel-csv-long-ids/",ee=5*1024*1024,y=t("input"),he=`date,station_id,station_name,entries
+2026-11-02,0017,\u4E91\u6865,100
+2026-11-03,0017,\u4E91\u6865,110
+2026-11-04,0017,\u4E91\u6865,115
+2026-11-05,0017,\u4E91\u6865,120
+2026-11-06,0017,\u4E91\u6865,125
+2026-11-07,0017,\u4E91\u6865,60
+2026-11-08,0017,\u4E91\u6865,50
+2026-11-09,0017,\u4E91\u6865,105
+2026-11-10,0017,\u4E91\u6865,115
+2026-11-11,0017,\u4E91\u6865,120
+2026-11-12,0017,\u4E91\u6865,125
+2026-11-13,0017,\u4E91\u6865,130
+2026-11-14,0017,\u4E91\u6865,65
+2026-11-15,0017,\u4E91\u6865,55
+2026-11-16,0017,\u4E91\u6865,110
+2026-11-17,0017,\u4E91\u6865,120
+2026-11-18,0017,\u4E91\u6865,125
+2026-11-19,0017,\u4E91\u6865,130
+2026-11-20,0017,\u4E91\u6865,135
+2026-11-21,0017,\u4E91\u6865,70
+2026-11-22,0017,\u4E91\u6865,0
+`,me=`order_id,note
+00042,"Blue, large"
+00043,"Leave at door
+Ring twice"`,ge=`order_id;item;qty
+00042;\u7EFF\u8336;2
+123456789012345678;"Tea, large";1
+1.23E+17;Coffee;3`,M={traffic:he,orders:me,excel:ge};function _(){let e=x==="traffic"||x==="orders",n=x==="traffic";t("hero").hidden=e,t("lesson").hidden=!e,e&&(t("lesson-heading").textContent=n?c("Keep station ID 0017 intact","\u5BFC\u51FA\u540E\uFF0C\u7AD9\u70B9\u7F16\u53F7\u8FD8\u662F 0017 \u5417\uFF1F"):c("Two orders, four lines","\u56DB\u884C\u6587\u672C\uFF0C\u4E24\u7B14\u8BA2\u5355"),t("lesson-goal").textContent=n?c('21 synthetic days are loaded. Look for \u4E91\u6865, then export JSON and check that station_id is "0017".','\u5DF2\u8F7D\u5165 21 \u5929\u6A21\u62DF\u5BA2\u6D41\u3002\u6838\u5BF9\u7AD9\u540D\u201C\u4E91\u6865\u201D\uFF0C\u5BFC\u51FA JSON \u540E\u67E5\u770B station_id \u662F\u5426\u4E3A "0017"\u3002'):c("Both sample orders are loaded. Check 00042 and the line break in the note for 00043.","\u5DF2\u8F7D\u5165\u4E24\u7B14\u6A21\u62DF\u8BA2\u5355\u3002\u5BFC\u51FA JSON \u540E\uFF0C\u68C0\u67E5 00042 \u7684\u524D\u5BFC\u96F6\u548C 00043 \u5907\u6CE8\u4E2D\u7684\u6362\u884C\u3002"),t("lesson-link").href="https://lynnlee1229.github.io/"+c("","zh/")+(n?"traffic-forecast/":"post/csv-to-json-preserve-order-ids/"),t("lesson-link").textContent=n?c("Compare forecasts for this station \u2197","\u7528\u8FD9\u7EC4\u6570\u636E\u6BD4\u8F83\u4E24\u79CD\u9884\u6D4B \u2197"):c("See the expected JSON \u2197","\u67E5\u770B\u9884\u671F JSON \u2197"),t("lesson-jump").textContent=c("Check & export \u2193","\u68C0\u67E5\u4E0E\u5BFC\u51FA \u2193"))}function te(e){b=e,document.documentElement.lang=c("en","zh-CN");let n=T[b];for(let l of document.querySelectorAll("[data-i18n]"))l.id==="file-info"&&y.value||(l.innerHTML=n[l.dataset.i18n]);document.title=n.title,document.querySelector('meta[name="description"]').content=n.description,t("language").textContent=c("\u4E2D\u6587","English"),t("language").href="#",t("language").hreflang=c("zh-CN","en"),t("guide-link").href=pe(),_(),f.length&&v(),window.dispatchEvent(new CustomEvent("site-language",{detail:{lang:b}}))}t("language").onclick=e=>{e.metaKey||e.ctrlKey||e.altKey||e.shiftKey||(e.preventDefault(),te(c("zh","en")))};function F(){f=[];for(let e of["csv","json","copy","xlsx"])t(e).disabled=!0;t("status").textContent=c("READ TO UPDATE","\u8BF7\u91CD\u65B0\u8BFB\u53D6"),t("preview").hidden=t("audit").hidden=!0,t("preview").replaceChildren(),t("risk-list").replaceChildren(),t("empty").hidden=!1;for(let e of["row-count","col-count","sep"])t(e).textContent="\u2014";for(let e of["warnings","error","action-status"])t(e).textContent=""}function xe(){let e={zero:c("Leading zeros","\u524D\u5BFC\u96F6"),long:c("16+ digits","16 \u4F4D\u4EE5\u4E0A\u7F16\u53F7"),tail:c("Long value ending in zeros. Verify against the source","\u957F\u6570\u5B57\u4EE5\u591A\u4E2A\u96F6\u7ED3\u5C3E\uFF0C\u8BF7\u6838\u5BF9\u6E90\u7CFB\u7EDF"),exponent:c("Already in exponent notation. Check the original ID","\u539F\u6587\u5DF2\u662F\u79D1\u5B66\u8BA1\u6570\u6CD5\uFF0C\u8BF7\u6838\u5BF9\u539F\u59CB\u7F16\u53F7"),date:c("May become a date","\u53EF\u80FD\u88AB\u8BC6\u522B\u6210\u65E5\u671F")};for(let{kind:n,count:l,examples:i}of W(f)){let r=document.createElement("li"),a=document.createElement("strong");a.textContent=e[n]+" \xD7 "+l,r.append(a);for(let{row:o,column:s,raw:u}of i){let p=document.createElement("code");p.textContent="R"+o+"C"+s+" \xB7 "+(u.length>60?u.slice(0,60)+"\u2026":u),r.append(p);let g=t("preview").rows[o-1]?.cells[s-1];g&&g.classList.add("fragile")}t("risk-list").append(r)}t("audit").hidden=t("risk-list").childElementCount===0}function ye(e,n){t("row-count").textContent=e.rows.toLocaleString(),t("col-count").textContent=e.columns.toLocaleString(),t("sep").textContent=T[b][{",":"comma",";":"semicolon","	":"tab","|":"pipe"}[n]];let l=t("preview").createTHead().insertRow(),i=t("preview").createTBody();for(let o=0;o<e.columns;o++){let s=document.createElement("th");s.textContent=f[0][o]||"column_"+(o+1),s.scope="col",l.append(s)}for(let o of f.slice(1,13)){let s=i.insertRow();for(let u=0;u<e.columns;u++)s.insertCell().textContent=o[u]??""}t("preview").hidden=!1,t("empty").hidden=!0;let r=[];e.uneven&&r.push(c(e.uneven+" rows differ in width. Check the separator.",e.uneven+" \u884C\u5217\u6570\u4E0D\u540C\uFF0C\u8BF7\u6838\u5BF9\u5206\u9694\u7B26\u3002")),e.formulas&&r.push(c(e.formulas+" possible formulas. XLSX keeps them as text. CSV protection is "+(t("safe").checked?"on.":"off."),e.formulas+" \u683C\u53EF\u80FD\u662F\u516C\u5F0F\u3002XLSX \u6309\u6587\u672C\u5199\u5165\uFF0CCSV \u9632\u62A4\u5DF2"+(t("safe").checked?"\u5F00\u542F\u3002":"\u5173\u95ED\u3002"))),(new Set(f[0]).size!==f[0].length||f[0].some(o=>!o))&&r.push(c("Blank and duplicate keys are renamed only in JSON.","\u7A7A\u767D\u6216\u91CD\u590D\u5217\u540D\u4EC5\u5728\u5BFC\u51FA JSON \u65F6\u6539\u540D\u3002"));let a=f.length*e.columns>1e6;a&&r.push(c("Too many padded fields for JSON. Split the file first.","\u8865\u9F50\u540E\u8D85\u8FC7 100 \u4E07\u683C\uFF0C\u8BF7\u5148\u62C6\u5206\u518D\u5BFC\u51FA JSON\u3002")),t("warnings").textContent=r.join(`
+`),xe(),t("status").textContent=c("READY TO EXPORT","\u53EF\u4EE5\u5BFC\u51FA"),t("csv").disabled=t("xlsx").disabled=!1,t("copy").disabled=t("json").disabled=a}function v(){F();let e=S??y.value;if(!e.trim()){t("error").textContent=c("Add CSV data first.","\u8BF7\u5148\u653E\u5165 CSV \u6570\u636E\u3002");return}if(!C&&new TextEncoder().encode(e).length>ee){t("error").textContent=c("Input exceeds 5 MB.","\u8F93\u5165\u8D85\u8FC7 5 MB\u3002");return}try{let n=t("delimiter").value==="auto"?j(e):Q(t("delimiter").value);if(f=X(e,n),!f.length)throw Error("No rows found.");ye(K(f),n)}catch(n){F(),t("error").textContent=c("Could not read CSV. ","\u65E0\u6CD5\u8BFB\u53D6 CSV\u3002")+n.message}}function ne(){if(!C)return;F();let e=t("encoding").value,n=l=>new TextDecoder(l,{fatal:!0}).decode(C);try{if(e==="auto"){let[l,i]=new Uint8Array(C,0,Math.min(2,C.byteLength));if(l===255&&i===254)e="utf-16le";else if(l===254&&i===255)e="utf-16be";else try{n("utf-8"),e="utf-8"}catch{e="gb18030"}}if(S=n(e),S.includes("\0"))throw Error("binary");y.value=S,t("file-info").textContent=k+" \xB7 "+e.toUpperCase()+" \xB7 "+(C.byteLength/1024).toFixed(1)+" KB",v()}catch{y.value="",S=null,t("file-info").textContent=k,t("error").textContent=c("Cannot decode this file. Try another encoding.","\u65E0\u6CD5\u89E3\u7801\uFF0C\u8BF7\u5C1D\u8BD5\u5176\u4ED6\u5B57\u7B26\u7F16\u7801\u3002")}}function z(){E++,x="",C=S=null,k="",y.value="",t("file").value="",t("file-info").textContent=T[b].inputHint,_(),F(),t("status").textContent=T[b].waiting}async function oe(e){if(!e)return;z();let n=E;if(e.size>ee){t("error").textContent=c("File exceeds 5 MB.","\u6587\u4EF6\u8D85\u8FC7 5 MB\u3002");return}try{let l=await e.arrayBuffer();if(E!==n)return;C=l,k=e.name,ne()}catch{n===E&&(t("error").textContent=c("Could not open file.","\u65E0\u6CD5\u6253\u5F00\u6587\u4EF6\u3002"))}}function re(e){z(),x=e,t("delimiter").value="auto",y.value=M[e],t("file-info").textContent=c("Synthetic example","\u6A21\u62DF\u6570\u636E"),_(),v()}t("file").onchange=e=>oe(e.target.files[0]);t("encoding").onchange=ne;t("delimiter").onchange=()=>{y.value.trim()&&v()};t("analyze").onclick=v;y.oninput=()=>{E++,C=S=null,k="",y.value||(x=""),(x==="traffic"||x==="orders")&&(x="edited"),_(),t("file-info").textContent=c("Edited text \xB7 first row is headers.","\u5DF2\u7F16\u8F91\u6587\u672C \xB7 \u7B2C\u4E00\u884C\u4E3A\u5217\u540D\u3002"),F()};t("safe").onchange=()=>{f.length&&v()};for(let e of["dragenter","dragover","dragleave","drop"])t("drop").addEventListener(e,n=>{n.preventDefault(),t("drop").classList.toggle("drag",e==="dragenter"||e==="dragover"),e==="drop"&&oe(n.dataTransfer.files[0])});function we(){y.value&&y.value!==M[x]&&!window.confirm(c("Replace the current text with three sample orders?","\u8981\u5C06\u5F53\u524D\u8F93\u5165\u66FF\u6362\u6210\u4E09\u6761\u6A21\u62DF\u8BA2\u5355\u5417\uFF1F"))||(re("excel"),t("results").focus())}t("demo").onclick=t("try-id").onclick=we;t("clear").onclick=z;function J(e,n,l){let i=URL.createObjectURL(new Blob([e],{type:n})),r=document.createElement("a");r.href=i,r.download=(k?k.replace(/\.[^.]*$/,""):"rescued-table")+"."+l,r.click(),setTimeout(()=>URL.revokeObjectURL(i),1e4),t("action-status").textContent=c("Download prepared. Check the saved file.","\u5DF2\u751F\u6210\u5BFC\u51FA\u6587\u4EF6\uFF0C\u8BF7\u6838\u5BF9\u5185\u5BB9\u3002"),window.trackToolEvent?.("tool_complete",(x?"sample_":"other_")+(l==="xlsx"?"xlsx":"downloads"))}t("xlsx").onclick=()=>{if(!!f.length)try{J(Z(f),"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet","xlsx")}catch(e){let n=e.row?"R"+e.row+"C"+e.column+" \xB7 ":"",l={too_many_cells:c("Over 250,000 cells. Split the file.","\u8D85\u8FC7 25 \u4E07\u683C\uFF0C\u8BF7\u5148\u62C6\u5206\u6587\u4EF6\u3002"),too_many_lines:c("Over 253 line breaks in a cell.","\u5355\u5143\u683C\u8D85\u8FC7 253 \u4E2A\u6362\u884C\u7B26\u3002"),cell_too_long:c("Over 32,767 characters in a cell.","\u5355\u5143\u683C\u8D85\u8FC7 32,767 \u4E2A UTF-16 \u5355\u5143\u3002"),invalid_character:c("Unsupported control character.","\u5B58\u5728\u5DE5\u4F5C\u7C3F\u4E0D\u652F\u6301\u7684\u5B57\u7B26\u3002")};t("action-status").textContent=n+(l[e.code]||c("Could not build the workbook. Check the size limits.","\u65E0\u6CD5\u751F\u6210\u5DE5\u4F5C\u7C3F\uFF0C\u8BF7\u6838\u5BF9\u6570\u636E\u5927\u5C0F\u3002"))}};t("csv").onclick=()=>{f.length&&J(P(f,{delimiter:Q(t("out-delimiter").value),formulaSafe:t("safe").checked}),"text/csv;charset=utf-8","csv")};t("json").onclick=()=>{f.length&&J(JSON.stringify($(f),null,2),"application/json;charset=utf-8","json")};t("copy").onclick=async()=>{if(!f.length)return;let e=x?"sample_copies":"other_copies";try{await navigator.clipboard.writeText(JSON.stringify($(f),null,2)),t("action-status").textContent=c("JSON copied.","\u5DF2\u590D\u5236 JSON\u3002"),window.trackToolEvent?.("tool_complete",e)}catch{t("action-status").textContent=c("Clipboard unavailable. Download JSON instead.","\u526A\u8D34\u677F\u4E0D\u53EF\u7528\uFF0C\u8BF7\u4E0B\u8F7D JSON \u6587\u4EF6\u3002")}};["zh","en"].includes(U.get("lang"))&&te(U.get("lang"));var Y=U.get("sample");Object.hasOwn(M,Y)&&!y.value&&re(Y);})();
+</script>
+</body></html>

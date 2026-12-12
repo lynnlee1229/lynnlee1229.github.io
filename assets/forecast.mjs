@@ -100,7 +100,7 @@ async function copy(value){
 }
 el('fc-copy').onclick=()=>copy([...scores.rows].map(row=>[...row.cells].filter(c=>!c.hidden)
   .map(c=>c.textContent).join('\t')).join('\n')+'\n'+el('fc-note').textContent);
-el('fc-share').onclick=()=>copy(location.origin+location.pathname+'#sun='+slider.value);
+el('fc-share').onclick=()=>copy(document.querySelector('link[rel=canonical]').href+'#sun='+slider.value);
 el('paste-mode').onclick=()=>switchMode(true);
 el('example-mode').onclick=()=>switchMode(false);
 el('load-pairs').onclick=()=>{input.value=week(0).map(([a,,f])=>a+','+f).join('\n');update();};

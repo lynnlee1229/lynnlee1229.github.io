@@ -56,6 +56,10 @@
     if (sent.has('view')) count('edit');
   }, true);
   main.addEventListener('click', e => {
+    if (e.isTrusted && e.target.closest('a[data-offline]')) count('save');
     if (e.isTrusted && sent.has('edit') && e.target.closest('[data-finish]:enabled')) count('output');
+  }, true);
+  main.addEventListener('submit', e => {
+    if (e.isTrusted && e.target.matches('form[data-support]')) count('checkout');
   }, true);
 })();
